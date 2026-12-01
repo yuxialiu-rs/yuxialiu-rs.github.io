@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuxia Liu · Remote Sensing, Phenology & Pollen</title>
+<meta name="description" content="Yuxia Liu, Postdoctoral Associate at Cornell University. Land surface phenology, multi-scale remote sensing, and airborne pollen forecasting.">
+<meta property="og:title" content="Yuxia Liu · Remote Sensing, Phenology & Pollen">
+<meta property="og:description" content="Land surface phenology, multi-scale remote sensing, and airborne pollen forecasting.">
+<meta property="og:image" content="assets/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf6; --surface:#ffffff; --ink:#1f2a24; --muted:#5b6660; --line:#e4e2d8;
+    --green:#2f6b4f; --green-soft:#e6efe9; --gold:#c8962e; --gold-soft:#f6edd9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif}
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(251,250,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  header.nav .brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.15rem;color:var(--ink)}
+  header.nav nav a{color:var(--muted);font-size:.92rem;margin-left:22px}
+  header.nav nav a:hover{color:var(--green);text-decoration:none}
+  @media (max-width:720px){header.nav nav{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+  .eyebrow{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.4rem);margin-bottom:10px}
+  .hero .role{font-size:1.1rem;color:var(--muted);margin-bottom:22px}
+  .hero p.lead{font-size:1.08rem;max-width:56ch;margin:0 0 26px}
+  .portrait{width:300px;height:300px;border-radius:50%;object-fit:cover;border:6px solid var(--surface);box-shadow:0 0 0 2px var(--green-soft),0 12px 32px rgba(31,42,36,.12)}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.9rem;font-weight:500}
+  .btn:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.primary:hover{background:#255940;color:#fff}
+  @media (max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:left}.portrait{width:200px;height:200px;order:-1}}
+
+  /* sections */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  section h2{font-size:1.9rem;margin-bottom:28px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);margin-bottom:12px}
+  .card .tag.gold{background:var(--gold-soft);color:#8a6416}
+  .card h3{font-size:1.2rem;margin-bottom:8px}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+
+  .pubs{list-style:none;padding:0;margin:0}
+  .pubs li{padding:16px 0;border-bottom:1px dashed var(--line)}
+  .pubs li:last-child{border-bottom:0}
+  .pubs .title{font-weight:600}
+  .pubs .meta{color:var(--muted);font-size:.92rem}
+  .pubs b.me{color:var(--ink)}
+  .note{color:var(--muted);font-size:.92rem;margin-top:18px}
+
+  .timeline{display:grid;gap:18px}
+  .tl{display:grid;grid-template-columns:140px 1fr;gap:20px}
+  .tl .yr{color:var(--gold);font-weight:600;font-size:.92rem;padding-top:2px}
+  .tl .what{font-weight:600}
+  .tl .where{color:var(--muted);font-size:.95rem}
+  @media (max-width:600px){.tl{grid-template-columns:1fr;gap:2px}}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media (max-width:820px){.two{grid-template-columns:1fr}}
+  ul.plain{padding-left:18px;margin:0}
+  ul.plain li{margin-bottom:10px}
+
+  .contact{background:var(--green);color:#e9f2ec;border-radius:18px;padding:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+  .contact h2{color:#fff;margin-bottom:8px}
+  .contact a{color:#fff;text-decoration:underline}
+  footer{color:var(--muted);font-size:.85rem;padding:32px 0 48px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">Yuxia Liu</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
+      <a href="#about">About &amp; CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Remote Sensing · Phenology · Pollen</div>
+        <h1>Yuxia Liu, Ph.D.</h1>
+        <div class="role">Postdoctoral Associate · Cornell University, College of Agriculture and Life Sciences</div>
+        <p class="lead">I use satellites, near-surface cameras, and machine learning to track when plants green up, flower, and release pollen, from individual species in dryland rangelands to allergenic pollen seasons in cities. My goal is to turn multi-scale Earth observations into forecasts that help people and ecosystems.</p>
+        <div class="links">
+          <a class="btn primary" href="mailto:yl4369@cornell.edu">✉ Email me</a>
+          <a class="btn" href="#" data-todo="Google Scholar URL">Google Scholar</a>
+          <a class="btn" href="#" data-todo="ORCID URL">ORCID</a>
+          <a class="btn" href="#" data-todo="LinkedIn URL">LinkedIn</a>
+          <a class="btn" href="#" data-todo="CV PDF">CV (PDF)</a>
+        </div>
+      </div>
+      <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Yuxia Liu">
+    </div>
+  </div>
+
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="tag gold">Pollen</span>
+          <h3>Pollen forecasting: PollenCAST</h3>
+          <p>A NASA-funded alert system for Cupressaceae (mountain cedar) pollen in Texas. We combine satellite phenology, weather, and machine learning to forecast pollen release. I also evaluate how accurate commercial pollen forecasts really are.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Phenology</span>
+          <h3>Species-specific phenology from space</h3>
+          <p>Using daily 3 m PlanetScope imagery and infrared-enabled PhenoCams to detect phenology at the level of individual plant species in semi-arid rangelands of the western U.S.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Multi-scale</span>
+          <h3>30 m land surface phenology</h3>
+          <p>Fusing Harmonized Landsat and Sentinel-2 (HLS) with PhenoCam time series, and comparing PlanetScope, HLS, and VIIRS to understand how heterogeneity and scale shape what we observe.</p>
+        </div>
+        <div class="card">
+          <span class="tag gold">Urban health</span>
+          <h3>Pollen sources in cities</h3>
+          <p>Mapping where and when grass pollen sources green up in urban landscapes with 10 m Sentinel-2 data. This work started during my Ph.D. in Sydney, Australia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <h2>Selected publications</h2>
+      <ul class="pubs">
+        <li><div class="title">Enhancing dryland land surface phenology by fusing Harmonized Landsat and Sentinel-2 with PhenoCam time series</div>
+          <div class="meta"><b class="me">Liu, Y.</b>, Zhang, X., Ye, Y., Shen, Y., An, S. · <i>Remote Sensing of Environment</i>, 2026, 345, 115588</div></li>
+        <li><div class="title">Heterogeneous land surface phenology challenges the comparison among PlanetScope, HLS, and VIIRS detections in semi-arid rangelands</div>
+          <div class="meta"><b class="me">Liu, Y.</b>, Zhang, X., Tran, K.H., Ye, Y., Shen, Y., An, S. · <i>Agricultural and Forest Meteorology</i>, 2025, 366, 110497</div></li>
+        <li><div class="title">Evaluation of PlanetScope-detected plant-specific phenology using infrared-enabled PhenoCam observations in semi-arid ecosystems</div>
+          <div class="meta"><b class="me">Liu, Y.</b>, Zhang, X., Shen, Y., Ye, Y., Gao, S., Tran, H.K. · <i>ISPRS Journal of Photogrammetry and Remote Sensing</i>, 2024, 210, 242–259</div></li>
+        <li><div class="title">A holistic big data approach to understand and manage increasing pollen-induced respiratory allergies under global change</div>
+          <div class="meta">Ma, X., Huete, A., <b class="me">Liu, Y.</b>, et al. · <i>Global Change Biology</i>, 2024, 30(8), e17451</div></li>
+        <li><div class="title">Informing spatial distributions and temporal variations of grass pollen sources in urban landscapes using 10 m Sentinel-2 data</div>
+          <div class="meta"><b class="me">Liu, Y.</b>, Huete, A., Xie, Q., et al. · <i>Research Square</i> preprint, 2024</div></li>
+        <li><div class="title">Improved modelling of land surface phenology using MODIS land surface reflectance and temperature at evergreen needleleaf forests of central North America</div>
+          <div class="meta"><b class="me">Liu, Y.</b>, Wu, C., Peng, D., et al. · <i>Remote Sensing of Environment</i>, 2016, 176, 152–162</div></li>
+      </ul>
+      <p class="note">20 publications in total. See <a href="#" data-todo="Google Scholar URL">Google Scholar</a> for the full list.</p>
+    </div>
+  </section>
+
+  <section id="talks">
+    <div class="wrap">
+      <h2>Talks &amp; service</h2>
+      <div class="two">
+        <div>
+          <h3 style="margin-bottom:14px">Recent presentations</h3>
+          <ul class="plain">
+            <li><b>AGU Fall Meeting 2026</b>: <span data-todo="AGU26 title / session / poster number">poster title, session and number (to be added)</span></li>
+            <li>AGU 2025, New Orleans: Species-specific plant phenology from PlanetScope in arid and semiarid rangelands</li>
+            <li>AGU 2025, New Orleans: Fusing HLS with PhenoCam for dryland phenology</li>
+            <li>AGU 2024, Washington D.C.: Multi-scale LSP from PlanetScope, HLS, and VIIRS</li>
+            <li>EGU 2020, Vienna (oral): Multi-scale phenology from time-lapse cameras to Sentinel-2 and MODIS</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:14px">Community</h3>
+          <ul class="plain">
+            <li>Primary convener, AGU25 Session B058 <i>Land Surface Phenology: Advances in Time Series Analysis…</i></li>
+            <li>Guest editor, <i>Remote Sensing</i> special issue “Advances in Detecting and Understanding Land Surface Phenology” (2025)</li>
+            <li>Guest editor, <i>Sustainability</i> special issue “Remote Sensing Monitoring of Resources and Ecological Environment” (2023)</li>
+            <li>Reviewer for remote sensing and ecology journals</li>
+            <li>Mentor for undergraduate researchers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About &amp; CV</h2>
+      <div class="timeline">
+        <div class="tl"><div class="yr">2026 – now</div><div><div class="what">Postdoctoral Associate</div><div class="where">Cornell University, CALS, with Dr. Daniel Katz</div></div></div>
+        <div class="tl"><div class="yr">2022 – 2026</div><div><div class="what">Postdoctoral Research Associate</div><div class="where">Geospatial Sciences Center of Excellence, South Dakota State University, with Dr. Xiaoyang Zhang</div></div></div>
+        <div class="tl"><div class="yr">2017 – 2022</div><div><div class="what">Ph.D., Geographic Information Systems</div><div class="where">University of Technology Sydney, Australia, with Dr. Alfredo Huete</div></div></div>
+        <div class="tl"><div class="yr">2014 – 2017</div><div><div class="what">M.S., Electronic and Communication Engineering</div><div class="where">Institute of Remote Sensing and Digital Earth, Chinese Academy of Sciences, with Dr. Chaoyang Wu</div></div></div>
+        <div class="tl"><div class="yr">2010 – 2014</div><div><div class="what">B.S., Geographic Information Systems</div><div class="where">Xi’an University of Science and Technology, China</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Let’s connect</h2>
+          <div>Interested in phenology, pollen, or collaboration? I’d love to hear from you.</div>
+        </div>
+        <div style="font-size:1.05rem"><a href="mailto:yl4369@cornell.edu">yl4369@cornell.edu</a><br>Cornell University · Ithaca, NY</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Yuxia Liu</footer>
+</body>
+</html>
