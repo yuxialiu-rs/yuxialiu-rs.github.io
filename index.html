@@ -40,84 +40,96 @@
   </div>
 </div>
 <div class="panel"><section style="border-top:0"><div class="wrap">
-<h2>My research at a glance</h2><figure class="concept">
-<svg viewBox="0 0 1000 560" role="img" aria-labelledby="cTitle cDesc" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
-  <title id="cTitle">Research overview</title>
-  <desc id="cDesc">Climate change drives plant phenology. I observe it across scales, from drones and PhenoCams to satellites, understand species-specific timing, pollen production and dryland responses, and turn this into pollen forecasts and decision support for public health and land management.</desc>
-  <defs>
-    <linearGradient id="clim" x1="0" x2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset="1" stop-color="#c0502f"/></linearGradient>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0502f"/></marker>
-  </defs>
-
-  <!-- climate driver band -->
-  <rect x="20" y="16" width="960" height="54" rx="27" fill="url(#clim)"/>
-  <text x="500" y="50" text-anchor="middle" fill="#fff" font-size="19" font-weight="600">Climate change · warming · drought · compound heat extremes</text>
-  <g stroke="#c0502f" stroke-width="2" stroke-dasharray="4 4"><path d="M170 74 v28" marker-end="url(#arr)"/><path d="M500 74 v28" marker-end="url(#arr)"/><path d="M830 74 v28" marker-end="url(#arr)"/></g>
-
-  <!-- column cards -->
-  <g>
-    <rect x="20" y="108" width="300" height="360" rx="18" fill="#fff" stroke="#eedfd2" stroke-width="2"/>
-    <text x="170" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#d98a1f" letter-spacing="2">1 · OBSERVE</text>
-    <text x="170" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#2b211c">Multi-scale sensing</text>
-    <!-- scale ladder: small squares to big squares -->
-    <g font-size="14" fill="#2b211c">
-      <rect x="48" y="192" width="14" height="14" rx="3" fill="#7a9a3a"/><text x="84" y="204">PhenoCam &amp; UAV · cm</text>
-      <rect x="46" y="230" width="18" height="18" rx="3" fill="#97a545"/><text x="84" y="244">WorldView · 0.5 m</text>
-      <rect x="44" y="270" width="22" height="22" rx="3" fill="#c9a24a"/><text x="84" y="286">PlanetScope · 3 m</text>
-      <rect x="42" y="312" width="26" height="26" rx="4" fill="#d98a1f"/><text x="84" y="330">HLS (Landsat + S2) · 30 m</text>
-      <rect x="40" y="356" width="30" height="30" rx="4" fill="#c0502f"/><text x="84" y="376">VIIRS / MODIS · 500 m</text>
-    </g>
-    <text x="170" y="430" text-anchor="middle" font-size="13" fill="#6b5d55">Fusing field, drone and satellite data</text>
-    <text x="170" y="448" text-anchor="middle" font-size="13" fill="#6b5d55">from single crowns to continents</text>
-  </g>
-
-  <g>
-    <rect x="350" y="108" width="300" height="360" rx="18" fill="#fff" stroke="#eedfd2" stroke-width="2"/>
-    <text x="500" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#d98a1f" letter-spacing="2">2 · UNDERSTAND</text>
-    <text x="500" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#2b211c">Plant phenology</text>
-    <!-- seasonal curve -->
-    <line x1="378" y1="300" x2="622" y2="300" stroke="#d8c8ba" stroke-width="1.5"/>
-    <path d="M378 292 C 420 292, 430 210, 470 205 S 540 205, 560 250 S 600 292, 622 292" fill="none" stroke="#7a9a3a" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="432" cy="246" r="6" fill="#7a9a3a"/><text x="424" y="252" font-size="12" fill="#5d6f2f" text-anchor="end">green-up</text>
-    <circle cx="500" cy="203" r="6" fill="#d98a1f"/>
-    <g fill="#d98a1f" opacity=".85"><circle cx="512" cy="188" r="2.5"/><circle cx="522" cy="180" r="2"/><circle cx="506" cy="176" r="2"/><circle cx="530" cy="170" r="1.6"/><circle cx="517" cy="166" r="1.6"/></g>
-    <text x="538" y="186" font-size="12" fill="#a0600f">pollen</text>
-    <circle cx="572" cy="268" r="6" fill="#c0502f"/><text x="638" y="248" font-size="12" fill="#9f3f23" text-anchor="end">senescence</text>
-    <text x="500" y="320" text-anchor="middle" font-size="11" fill="#8a7a70">season →</text>
-    <g font-size="14" fill="#2b211c">
-      <text x="372" y="356">• Species-specific timing</text>
-      <text x="372" y="382">• Pollen cone density &amp; production</text>
-      <text x="372" y="408">• Dryland responses to drought &amp; heat</text>
-      <text x="372" y="434">• Invasive species signals</text>
-    </g>
-  </g>
-
-  <g>
-    <rect x="680" y="108" width="300" height="360" rx="18" fill="#fff" stroke="#eedfd2" stroke-width="2"/>
-    <text x="830" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#d98a1f" letter-spacing="2">3 · ACT</text>
-    <text x="830" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#2b211c">Forecasts &amp; impacts</text>
-    <g font-size="14" fill="#2b211c">
-      <rect x="702" y="192" width="256" height="58" rx="12" fill="#fbe6dc"/>
-      <text x="720" y="216" font-weight="600" fill="#9f3f23">Pollen forecasting</text>
-      <text x="720" y="237" font-size="13" fill="#6b5d55">PollenCAST cedar-fever alerts</text>
-      <rect x="702" y="262" width="256" height="58" rx="12" fill="#fcefd6"/>
-      <text x="720" y="286" font-weight="600" fill="#8a560f">Forecast accountability</text>
-      <text x="720" y="307" font-size="13" fill="#6b5d55">How good are commercial apps?</text>
-      <rect x="702" y="332" width="256" height="58" rx="12" fill="#eef0e0"/>
-      <text x="720" y="356" font-weight="600" fill="#55682a">Land management</text>
-      <text x="720" y="377" font-size="13" fill="#6b5d55">Rangelands &amp; drylands</text>
-    </g>
-    <text x="830" y="430" text-anchor="middle" font-size="13" fill="#6b5d55">Science that helps people</text>
-    <text x="830" y="448" text-anchor="middle" font-size="13" fill="#6b5d55">breathe easier and plan ahead</text>
-  </g>
-
-  <!-- flow arrows -->
-  <path d="M322 288 h24" stroke="#c0502f" stroke-width="3" marker-end="url(#arr)"/>
-  <path d="M652 288 h24" stroke="#c0502f" stroke-width="3" marker-end="url(#arr)"/>
-
-  <!-- method band -->
-  <rect x="20" y="490" width="960" height="50" rx="25" fill="#2b211c"/>
-  <text x="500" y="521" text-anchor="middle" fill="#fdf8f2" font-size="16" font-weight="500">Time-series analysis · data fusion · machine learning · ground truth</text>
+<h2>My research at a glance</h2><figure class="concept glance">
+<svg viewBox="0 0 1280 1000" role="img" aria-labelledby="cTitle cDesc" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" fill="#2b211c">
+<title id="cTitle">My research at a glance</title>
+<desc id="cDesc">A landscape runs from desert through grassland, shrubland, evergreen woodland and cropland to a city. A PhenoCam, a drone and satellites observe it at scales from centimetres to 500 metres. These observations are used to detect vegetative and reproductive phenology and how it shifts with climate, and to link it to ecosystem services, One Health and pollen forecasting.</desc>
+<defs>
+<marker id="ga" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0502f"/></marker>
+<radialGradient id="sun"><stop offset="0" stop-color="#ffd05c"/><stop offset="1" stop-color="#ee7b32"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#f6a04a" stop-opacity=".38"/><stop offset="1" stop-color="#f6a04a" stop-opacity="0"/></radialGradient>
+<linearGradient id="b_viirs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0502f" stop-opacity=".45"/><stop offset="1" stop-color="#c0502f" stop-opacity=".22"/></linearGradient>
+<linearGradient id="b_hls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a1f" stop-opacity=".45"/><stop offset="1" stop-color="#d98a1f" stop-opacity=".22"/></linearGradient>
+<linearGradient id="b_dove" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a2a" stop-opacity=".45"/><stop offset="1" stop-color="#8a9a2a" stop-opacity=".22"/></linearGradient>
+<linearGradient id="b_wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7f8f" stop-opacity=".45"/><stop offset="1" stop-color="#2f7f8f" stop-opacity=".22"/></linearGradient>
+</defs>
+<image href="assets/research_landscape.webp" x="0" y="337" width="1280" height="415"/>
+<text x="24" y="36" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="23">Observe</text><text x="24" y="59" font-size="15" fill="#6b5d55">from the ground to orbit</text>
+<circle cx="92" cy="172" r="92" fill="url(#glow)"/><circle cx="92" cy="172" r="33" fill="url(#sun)"/><g stroke="#ee8a35" stroke-width="3.5" stroke-linecap="round"><path d="M135.0 172.0L146.0 172.0"/><path d="M129.2 193.5L138.8 199.0"/><path d="M113.5 209.2L119.0 218.8"/><path d="M92.0 215.0L92.0 226.0"/><path d="M70.5 209.2L65.0 218.8"/><path d="M54.8 193.5L45.2 199.0"/><path d="M49.0 172.0L38.0 172.0"/><path d="M54.8 150.5L45.2 145.0"/><path d="M70.5 134.8L65.0 125.2"/><path d="M92.0 129.0L92.0 118.0"/><path d="M113.5 134.8L119.0 125.2"/><path d="M129.2 150.5L138.8 145.0"/></g>
+<text x="160" y="160" font-size="17" font-weight="600" fill="#a63f20">Climate change</text><text x="160" y="182" font-size="14" fill="#6b5d55">warming, drought,</text><text x="160" y="201" font-size="14" fill="#6b5d55">heat extremes</text>
+<g stroke="#c0502f" stroke-width="2.6" fill="none"><path d="M62 246 q7 12 0 24 t0 24 v8" marker-end="url(#ga)"/><path d="M92 254 q7 12 0 24 t0 24 v8" marker-end="url(#ga)"/><path d="M122 246 q7 12 0 24 t0 24 v8" marker-end="url(#ga)"/></g>
+<polygon points="123.3,582.2 367.0,143.4 356.7,507.3 313.2,595.1" fill="url(#b_viirs)" opacity="1"/><polygon points="123.3,582.2 313.2,595.1 356.7,507.3 176.7,495.8" fill="#c0502f" fill-opacity=".16" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><polygon points="123.3,582.2 313.2,595.1 356.7,507.3 176.7,495.8" fill="none" stroke="#c0502f" stroke-width="2.2" stroke-linejoin="round"/>
+<image href="assets/sat_viirs.webp" x="339.7" y="89.2" width="124" height="57.7"/>
+<text x="402" y="36" text-anchor="middle" font-size="16" font-weight="600">VIIRS · MODIS</text><text x="402" y="57" text-anchor="middle" font-size="14" fill="#6b5d55">500 m, daily</text>
+<polygon points="438.7,511.4 592.0,148.7 578.0,465.8 558.8,519.1" fill="url(#b_hls)" opacity="1"/><polygon points="438.7,511.4 558.8,519.1 578.0,465.8 462.0,458.6" fill="#d98a1f" fill-opacity=".16" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><polygon points="438.7,511.4 558.8,519.1 578.0,465.8 462.0,458.6" fill="none" stroke="#d98a1f" stroke-width="2.2" stroke-linejoin="round"/>
+<image href="assets/sat_hls.webp" x="565.1" y="83.1" width="112" height="69.8"/>
+<text x="621" y="36" text-anchor="middle" font-size="16" font-weight="600">Landsat · Sentinel-2</text><text x="621" y="57" text-anchor="middle" font-size="14" fill="#6b5d55">30 m, every 2–3 days</text>
+<polygon points="630.0,587.0 640.5,552.2 850.0,145.7 704.9,592.0" fill="url(#b_dove)" opacity="1"/><polygon points="630.0,587.0 704.9,592.0 713.8,557.0 640.5,552.2" fill="#8a9a2a" fill-opacity=".16" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><polygon points="630.0,587.0 704.9,592.0 713.8,557.0 640.5,552.2" fill="none" stroke="#8a9a2a" stroke-width="2.2" stroke-linejoin="round"/>
+<image href="assets/sat_dove.webp" x="798.0" y="86.5" width="104" height="63.0"/>
+<text x="850" y="36" text-anchor="middle" font-size="16" font-weight="600">PlanetScope</text><text x="850" y="57" text-anchor="middle" font-size="14" fill="#6b5d55">3 m, daily</text>
+<polygon points="952.4,583.0 955.0,556.5 1085.0,149.1 1009.9,586.8" fill="url(#b_wv)" opacity="1"/><polygon points="952.4,583.0 1009.9,586.8 1011.6,560.2 955.0,556.5" fill="#2f7f8f" fill-opacity=".16" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><polygon points="952.4,583.0 1009.9,586.8 1011.6,560.2 955.0,556.5" fill="none" stroke="#2f7f8f" stroke-width="2.2" stroke-linejoin="round"/>
+<image href="assets/sat_wv.webp" x="1029.0" y="82.7" width="112" height="70.6"/>
+<text x="1085" y="36" text-anchor="middle" font-size="16" font-weight="600">WorldView</text><text x="1085" y="57" text-anchor="middle" font-size="14" fill="#6b5d55">0.5 m, on demand</text>
+<polygon points="566.9,570.8 593.7,458.5 617.8,553.0 611.3,573.7" fill="#fff" opacity=".42"/><polygon points="566.9,570.8 611.3,573.7 617.8,553.0 574.0,550.1" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2.2"/>
+<path d="M357 477L357 496" stroke="#2b211c" stroke-width="1.3"/>
+<rect x="300.8" y="435.30499999999995" width="122" height="42" rx="9" fill="#fff" fill-opacity=".93"/><text x="361.8" y="453.30499999999995" text-anchor="middle" font-size="14.5" font-weight="600">PhenoCam</text><text x="361.8" y="469.80499999999995" text-anchor="middle" font-size="13" fill="#6b5d55">ground, sub-daily</text>
+<path d="M544 429L568 440" stroke="#2b211c" stroke-width="1.3"/>
+<rect x="465.57439999999997" y="387.43" width="92" height="42" rx="9" fill="#fff" fill-opacity=".93"/><text x="511.57439999999997" y="405.43" text-anchor="middle" font-size="14.5" font-weight="600">UAV</text><text x="511.57439999999997" y="421.93" text-anchor="middle" font-size="13" fill="#6b5d55">centimetres</text>
+<text x="838" y="326" font-size="15" font-weight="600" fill="#b97708">Pollen on the move</text>
+<text transform="translate(111.6 655.1) rotate(4.08)" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Desert</text>
+<text transform="translate(262.9 665.9) rotate(4.08)" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Grassland</text>
+<text transform="translate(406.3 676.1) rotate(4.08)" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Shrubland</text>
+<text transform="translate(591.7 689.4) rotate(4.08)" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Evergreen woodland</text>
+<text transform="translate(836.6 706.8) rotate(4.08)" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Cropland</text>
+<text transform="translate(1070.8 723.5) rotate(4.08)" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">City</text>
+<text x="24" y="744" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="23">Detect phenology</text><text x="24" y="767" font-size="15" fill="#6b5d55">and how it shifts with climate</text>
+<rect x="30" y="794" width="142" height="164" fill="#faf3ea"/>
+<text x="101" y="979" text-anchor="middle" font-size="14" fill="#6b5d55">Spring</text>
+<text x="244" y="979" text-anchor="middle" font-size="14" fill="#6b5d55">Summer</text>
+<rect x="315" y="794" width="142" height="164" fill="#faf3ea"/>
+<text x="386" y="979" text-anchor="middle" font-size="14" fill="#6b5d55">Autumn</text>
+<text x="529" y="979" text-anchor="middle" font-size="14" fill="#6b5d55">Winter</text>
+<g fill="#9db869"><circle cx="35.7" cy="952.1" r="2.6"/><circle cx="45.1" cy="949.9" r="2.6"/><circle cx="54.5" cy="943.4" r="2.6"/><circle cx="63.9" cy="945.7" r="2.6"/><circle cx="73.3" cy="953.3" r="2.6"/><circle cx="82.7" cy="946.5" r="2.6"/><circle cx="92.1" cy="947.0" r="2.6"/><circle cx="101.5" cy="940.1" r="2.6"/><circle cx="110.9" cy="940.4" r="2.6"/><circle cx="120.3" cy="925.1" r="2.6"/><circle cx="129.8" cy="912.8" r="2.6"/><circle cx="139.2" cy="892.9" r="2.6"/><circle cx="148.6" cy="880.4" r="2.6"/><circle cx="158.0" cy="864.2" r="2.6"/><circle cx="167.4" cy="859.5" r="2.6"/><circle cx="176.8" cy="839.5" r="2.6"/><circle cx="186.2" cy="844.7" r="2.6"/><circle cx="195.6" cy="830.9" r="2.6"/><circle cx="205.0" cy="834.8" r="2.6"/><circle cx="214.4" cy="835.9" r="2.6"/><circle cx="223.8" cy="834.3" r="2.6"/><circle cx="233.2" cy="834.1" r="2.6"/><circle cx="242.6" cy="829.6" r="2.6"/><circle cx="252.0" cy="831.9" r="2.6"/><circle cx="261.4" cy="826.3" r="2.6"/><circle cx="270.8" cy="838.1" r="2.6"/><circle cx="280.2" cy="833.7" r="2.6"/><circle cx="289.6" cy="839.0" r="2.6"/><circle cx="299.0" cy="834.2" r="2.6"/><circle cx="308.4" cy="846.2" r="2.6"/><circle cx="317.9" cy="846.6" r="2.6"/><circle cx="327.3" cy="850.2" r="2.6"/><circle cx="336.7" cy="864.3" r="2.6"/><circle cx="346.1" cy="864.0" r="2.6"/><circle cx="355.5" cy="878.2" r="2.6"/><circle cx="364.9" cy="886.1" r="2.6"/><circle cx="374.3" cy="897.7" r="2.6"/><circle cx="383.7" cy="916.3" r="2.6"/><circle cx="393.1" cy="924.4" r="2.6"/><circle cx="402.5" cy="929.0" r="2.6"/><circle cx="411.9" cy="930.5" r="2.6"/><circle cx="421.3" cy="934.1" r="2.6"/><circle cx="430.7" cy="943.6" r="2.6"/><circle cx="440.1" cy="945.2" r="2.6"/><circle cx="449.5" cy="947.5" r="2.6"/><circle cx="458.9" cy="947.5" r="2.6"/><circle cx="468.3" cy="946.7" r="2.6"/><circle cx="477.7" cy="946.7" r="2.6"/></g>
+<path d="M30.0 948.6L33.6 948.4L37.2 948.2L40.8 947.9L44.3 947.5L47.9 947.0L51.5 946.4L55.1 945.7L58.7 944.9L62.3 943.9L65.8 942.6L69.4 941.1L73.0 939.2L76.6 937.0L80.2 934.4L83.8 931.4L87.4 927.9L90.9 923.8L94.5 919.3L98.1 914.2L101.7 908.7L105.3 902.7L108.9 896.5L112.5 890.2L116.0 883.8L119.6 877.6L123.2 871.7L126.8 866.1L130.4 861.0L134.0 856.3L137.5 852.3L141.1 848.7L144.7 845.6L148.3 843.0L151.9 840.7L155.5 838.9L159.1 837.3L162.6 836.0L166.2 835.0L169.8 834.1L173.4 833.4L177.0 832.9L180.6 832.4L184.2 832.1L187.7 831.8L191.3 831.6L194.9 831.4L198.5 831.3L202.1 831.3L205.7 831.2L209.2 831.2L212.8 831.3L216.4 831.3L220.0 831.4L223.6 831.6L227.2 831.7L230.8 831.9L234.3 832.2L237.9 832.4L241.5 832.8L245.1 833.2L248.7 833.6L252.3 834.1L255.8 834.8L259.4 835.5L263.0 836.3L266.6 837.2L270.2 838.2L273.8 839.4L277.4 840.8L280.9 842.4L284.5 844.1L288.1 846.1L291.7 848.2L295.3 850.7L298.9 853.3L302.5 856.3L306.0 859.5L309.6 862.9L313.2 866.6L316.8 870.4L320.4 874.5L324.0 878.7L327.5 883.1L331.1 887.5L334.7 891.9L338.3 896.2L341.9 900.5L345.5 904.7L349.1 908.7L352.6 912.5L356.2 916.0L359.8 919.3L363.4 922.4L367.0 925.2L370.6 927.8L374.2 930.1L377.7 932.2L381.3 934.0L384.9 935.7L388.5 937.1L392.1 938.4L395.7 939.6L399.2 940.6L402.8 941.4L406.4 942.2L410.0 942.9L413.6 943.4L417.2 943.9L420.8 944.4L424.3 944.7L427.9 945.1L431.5 945.3L435.1 945.6L438.7 945.8L442.3 946.0L445.8 946.1L449.4 946.3L453.0 946.4L456.6 946.5L460.2 946.6" fill="none" stroke="#c0502f" stroke-width="2.2" stroke-dasharray="6 5"/>
+<path d="M30.0 949.3L33.6 949.3L37.2 949.3L40.8 949.2L44.3 949.2L47.9 949.1L51.5 949.0L55.1 948.9L58.7 948.7L62.3 948.6L65.8 948.4L69.4 948.1L73.0 947.8L76.6 947.4L80.2 946.9L83.8 946.3L87.4 945.5L90.9 944.6L94.5 943.6L98.1 942.2L101.7 940.6L105.3 938.7L108.9 936.4L112.5 933.7L116.0 930.6L119.6 926.9L123.2 922.7L126.8 918.0L130.4 912.8L134.0 907.2L137.5 901.2L141.1 894.9L144.7 888.6L148.3 882.2L151.9 876.1L155.5 870.2L159.1 864.7L162.6 859.7L166.2 855.3L169.8 851.3L173.4 847.8L177.0 844.9L180.6 842.3L184.2 840.2L187.7 838.4L191.3 837.0L194.9 835.8L198.5 834.8L202.1 833.9L205.7 833.3L209.2 832.8L212.8 832.3L216.4 832.0L220.0 831.7L223.6 831.5L227.2 831.4L230.8 831.3L234.3 831.2L237.9 831.2L241.5 831.2L245.1 831.3L248.7 831.4L252.3 831.5L255.8 831.6L259.4 831.8L263.0 832.0L266.6 832.2L270.2 832.5L273.8 832.9L277.4 833.3L280.9 833.7L284.5 834.3L288.1 834.9L291.7 835.7L295.3 836.5L298.9 837.4L302.5 838.5L306.0 839.8L309.6 841.2L313.2 842.8L316.8 844.6L320.4 846.6L324.0 848.8L327.5 851.3L331.1 854.1L334.7 857.1L338.3 860.3L341.9 863.8L345.5 867.5L349.1 871.5L352.6 875.6L356.2 879.8L359.8 884.2L363.4 888.6L367.0 893.0L370.6 897.3L374.2 901.6L377.7 905.7L381.3 909.7L384.9 913.4L388.5 916.9L392.1 920.1L395.7 923.1L399.2 925.9L402.8 928.4L406.4 930.6L410.0 932.7L413.6 934.5L417.2 936.1L420.8 937.5L424.3 938.7L427.9 939.8L431.5 940.8L435.1 941.6L438.7 942.4L442.3 943.0L445.8 943.6L449.4 944.0L453.0 944.5L456.6 944.8L460.2 945.1L463.8 945.4L467.4 945.6L470.9 945.8L474.5 946.0L478.1 946.2L481.7 946.3L485.3 946.4L488.9 946.5L492.5 946.6L496.0 946.7L499.6 946.7L503.2 946.8L506.8 946.8L510.4 946.9L514.0 946.9L517.5 946.9L521.1 946.9L524.7 947.0L528.3 947.0L531.9 947.0L535.5 947.0L539.1 947.0L542.6 947.0L546.2 947.0L549.8 947.0L553.4 947.1L557.0 947.1L560.6 947.1L564.2 947.1L567.7 947.1L571.3 947.1L574.9 947.1L578.5 947.1L582.1 947.1L585.7 947.1L589.2 947.1L592.8 947.1L596.4 947.1L600.0 947.1" fill="none" stroke="#5f7f2c" stroke-width="3.6"/>
+<path d="M374.2 958.0L377.7 958.0L381.3 957.9L384.9 957.9L388.5 957.8L392.1 957.8L395.7 957.7L399.2 957.5L402.8 957.4L406.4 957.1L410.0 956.8L413.6 956.3L417.2 955.8L420.8 955.1L424.3 954.1L427.9 953.0L431.5 951.6L435.1 949.8L438.7 947.7L442.3 945.2L445.8 942.3L449.4 938.9L453.0 935.0L456.6 930.7L460.2 925.8L463.8 920.6L467.4 914.9L470.9 908.9L474.5 902.7L478.1 896.4L481.7 890.2L485.3 884.1L488.9 878.3L492.5 873.0L496.0 868.4L499.6 864.5L503.2 861.6L506.8 859.6L510.4 858.7L514.0 859.3L517.5 862.8L521.1 869.0L524.7 877.4L528.3 887.3L531.9 898.0L535.5 908.6L539.1 918.6L542.6 927.5L546.2 935.2L549.8 941.5L553.4 946.4L557.0 950.1L560.6 952.8L564.2 954.7L567.7 955.9L571.3 956.8L574.9 957.3L578.5 957.6L582.1 957.8L585.7 957.9L589.2 957.9L592.8 958.0L596.4 958.0L600.0 958.0L600 958L372 958Z" fill="#f3b530" fill-opacity=".32"/><path d="M374.2 958.0L377.7 958.0L381.3 957.9L384.9 957.9L388.5 957.8L392.1 957.8L395.7 957.7L399.2 957.5L402.8 957.4L406.4 957.1L410.0 956.8L413.6 956.3L417.2 955.8L420.8 955.1L424.3 954.1L427.9 953.0L431.5 951.6L435.1 949.8L438.7 947.7L442.3 945.2L445.8 942.3L449.4 938.9L453.0 935.0L456.6 930.7L460.2 925.8L463.8 920.6L467.4 914.9L470.9 908.9L474.5 902.7L478.1 896.4L481.7 890.2L485.3 884.1L488.9 878.3L492.5 873.0L496.0 868.4L499.6 864.5L503.2 861.6L506.8 859.6L510.4 858.7L514.0 859.3L517.5 862.8L521.1 869.0L524.7 877.4L528.3 887.3L531.9 898.0L535.5 908.6L539.1 918.6L542.6 927.5L546.2 935.2L549.8 941.5L553.4 946.4L557.0 950.1L560.6 952.8L564.2 954.7L567.7 955.9L571.3 956.8L574.9 957.3L578.5 957.6L582.1 957.8L585.7 957.9L589.2 957.9L592.8 958.0L596.4 958.0L600.0 958.0" fill="none" stroke="#d98a1f" stroke-width="3.6"/>
+<path d="M30 958H600" stroke="#bfae9f" stroke-width="1.5"/>
+<circle cx="112.6" cy="933.6" r="5.5" fill="#5f7f2c" stroke="#fff" stroke-width="2"/>
+<text x="147" y="936" font-size="14" fill="#5f7f2c">green-up</text>
+<circle cx="179.3" cy="843.2" r="5.5" fill="#5f7f2c" stroke="#fff" stroke-width="2"/>
+<text x="189" y="816" text-anchor="middle" font-size="14" fill="#5f7f2c">maturity</text>
+<circle cx="325.3" cy="849.7" r="5.5" fill="#5f7f2c" stroke="#fff" stroke-width="2"/>
+<text x="339" y="816" text-anchor="middle" font-size="14" fill="#5f7f2c">senescence</text>
+<circle cx="423.3" cy="938.4" r="5.5" fill="#5f7f2c" stroke="#fff" stroke-width="2"/>
+<text x="358" y="940" text-anchor="end" font-size="14" fill="#5f7f2c">dormancy</text>
+<text x="252" y="870" text-anchor="middle" font-size="14.5" font-weight="600" fill="#5f7f2c">Vegetative</text>
+<circle cx="511.6" cy="858.6" r="5.5" fill="#d98a1f" stroke="#fff" stroke-width="2"/><text x="512" y="824" text-anchor="middle" font-size="14.5" font-weight="600" fill="#b97708">Reproductive</text><text x="512" y="843" text-anchor="middle" font-size="14" fill="#b97708">pollen release</text>
+<path d="M330 767h26" stroke="#c0502f" stroke-width="2.2" stroke-dasharray="6 5" transform="translate(-48 -5)"/><text x="316" y="767" font-size="14" fill="#a63f20">season shifted by climate</text>
+<path d="M618 890h26" stroke="#c0502f" stroke-width="2.8" marker-end="url(#ga)"/>
+<text x="672" y="800" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="23">Inform ecosystems and people</text><text x="672" y="823" font-size="15" fill="#6b5d55">from plant timing to health decisions</text>
+<text x="672" y="878" font-size="15.5" font-weight="600">Ecosystem services</text>
+<g transform="translate(672 890)"><path d="M2 16C2 8 8 3 16 2C16 10 11 16 2 16ZM2 18L10 9" fill="#dfe8c4" stroke="#5f7f2c" stroke-width="1.6" stroke-linejoin="round"/></g><text x="698" y="904" font-size="14" fill="#6b5d55">forage and crops</text>
+<g transform="translate(672 917)"><path d="M9 1C13 7 15 9 15 12A6 6 0 0 1 3 12C3 9 5 7 9 1Z" fill="#cfe3ea" stroke="#2f7f8f" stroke-width="1.6" stroke-linejoin="round"/></g><text x="698" y="931" font-size="14" fill="#6b5d55">water and carbon</text>
+<g transform="translate(672 944)"><path d="M9 18V9M9 11C3 12 1 8 3 5C4 1 14 1 15 5C17 8 15 12 9 11Z" fill="#dfe8c4" stroke="#5f7f2c" stroke-width="1.6" stroke-linejoin="round"/></g><text x="698" y="958" font-size="14" fill="#6b5d55">shade and cooling</text>
+<path d="M826 914h24" stroke="#c0502f" stroke-width="2.8" marker-end="url(#ga)"/><path d="M1046 914h22" stroke="#c0502f" stroke-width="2.8" marker-end="url(#ga)"/>
+<circle cx="950" cy="883" r="50" fill="#e58a68" fill-opacity=".55" stroke="#fff" stroke-width="2"/>
+<circle cx="914" cy="940" r="50" fill="#a9c264" fill-opacity=".55" stroke="#fff" stroke-width="2"/>
+<circle cx="986" cy="940" r="50" fill="#7fbccb" fill-opacity=".55" stroke="#fff" stroke-width="2"/>
+<text x="950" y="864" text-anchor="middle" font-size="12.8">People</text>
+<text x="903" y="952" text-anchor="middle" font-size="12.8">Plants,</text>
+<text x="903" y="968" text-anchor="middle" font-size="12.8">animals</text>
+<text x="995" y="956" text-anchor="middle" font-size="12.8">Environment</text>
+<text x="950" y="916" text-anchor="middle" font-size="14" font-weight="600">One</text><text x="950" y="931" text-anchor="middle" font-size="14" font-weight="600">Health</text>
+<rect x="1082" y="850.0" width="74" height="132" rx="13" fill="#2b211c"/><rect x="1087" y="856.0" width="64" height="120" rx="8" fill="#fffaf2"/>
+<g fill="#d98a1f"><circle cx="1119" cy="884.0" r="13" fill="#f3b530"/><circle cx="1132.0" cy="884.0" r="2.6"/><circle cx="1128.2" cy="893.2" r="2.6"/><circle cx="1119.0" cy="897.0" r="2.6"/><circle cx="1109.8" cy="893.2" r="2.6"/><circle cx="1106.0" cy="884.0" r="2.6"/><circle cx="1109.8" cy="874.8" r="2.6"/><circle cx="1119.0" cy="871.0" r="2.6"/><circle cx="1128.2" cy="874.8" r="2.6"/></g>
+<rect x="1094.0" y="950.0" width="8" height="16" rx="2" fill="#a9c264"/>
+<rect x="1104.6" y="938.0" width="8" height="28" rx="2" fill="#f3c04a"/>
+<rect x="1115.2" y="918.0" width="8" height="48" rx="2" fill="#c0502f"/>
+<rect x="1125.8" y="926.0" width="8" height="40" rx="2" fill="#e58a3a"/>
+<rect x="1136.4" y="944.0" width="8" height="22" rx="2" fill="#f3c04a"/>
+<text x="1170" y="890" font-size="15.5" font-weight="600">Pollen</text><text x="1170" y="909" font-size="15.5" font-weight="600">forecasts</text>
+<text x="1170" y="933" font-size="14" fill="#6b5d55">where, when,</text>
+<text x="1170" y="952" font-size="14" fill="#6b5d55">how much</text>
 </svg>
 </figure>
 

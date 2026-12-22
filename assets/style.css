@@ -87,3 +87,4 @@ header.nav nav a.active{color:var(--green);font-weight:600}
 .hero-slim .wrap{grid-template-columns:1fr}
 .hero-slim h1{margin:0}
 footer.panel{margin:0;line-height:1.9}
+.concept.glance svg{min-width:920px}
