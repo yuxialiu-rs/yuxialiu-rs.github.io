@@ -1,0 +1,80 @@
+<figure class="concept">
+<svg viewBox="0 0 1000 560" role="img" aria-labelledby="cTitle cDesc" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+  <title id="cTitle">Research overview</title>
+  <desc id="cDesc">Climate change drives plant phenology. I observe it across scales, from drones and PhenoCams to satellites, understand species-specific timing, pollen production and dryland responses, and turn this into pollen forecasts and decision support for public health and land management.</desc>
+  <defs>
+    <linearGradient id="clim" x1="0" x2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset="1" stop-color="#c0502f"/></linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0502f"/></marker>
+  </defs>
+
+  <!-- climate driver band -->
+  <rect x="20" y="16" width="960" height="54" rx="27" fill="url(#clim)"/>
+  <text x="500" y="50" text-anchor="middle" fill="#fff" font-size="19" font-weight="600">Climate change · warming · drought · compound heat extremes</text>
+  <g stroke="#c0502f" stroke-width="2" stroke-dasharray="4 4"><path d="M170 74 v28" marker-end="url(#arr)"/><path d="M500 74 v28" marker-end="url(#arr)"/><path d="M830 74 v28" marker-end="url(#arr)"/></g>
+
+  <!-- column cards -->
+  <g>
+    <rect x="20" y="108" width="300" height="360" rx="18" fill="#fff" stroke="#eedfd2" stroke-width="2"/>
+    <text x="170" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#d98a1f" letter-spacing="2">1 · OBSERVE</text>
+    <text x="170" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#2b211c">Multi-scale sensing</text>
+    <!-- scale ladder: small squares to big squares -->
+    <g font-size="14" fill="#2b211c">
+      <rect x="48" y="192" width="14" height="14" rx="3" fill="#7a9a3a"/><text x="84" y="204">PhenoCam &amp; UAV · cm</text>
+      <rect x="46" y="230" width="18" height="18" rx="3" fill="#97a545"/><text x="84" y="244">WorldView · 0.5 m</text>
+      <rect x="44" y="270" width="22" height="22" rx="3" fill="#c9a24a"/><text x="84" y="286">PlanetScope · 3 m</text>
+      <rect x="42" y="312" width="26" height="26" rx="4" fill="#d98a1f"/><text x="84" y="330">HLS (Landsat + S2) · 30 m</text>
+      <rect x="40" y="356" width="30" height="30" rx="4" fill="#c0502f"/><text x="84" y="376">VIIRS / MODIS · 500 m</text>
+    </g>
+    <text x="170" y="430" text-anchor="middle" font-size="13" fill="#6b5d55">Fusing field, drone and satellite data</text>
+    <text x="170" y="448" text-anchor="middle" font-size="13" fill="#6b5d55">from single crowns to continents</text>
+  </g>
+
+  <g>
+    <rect x="350" y="108" width="300" height="360" rx="18" fill="#fff" stroke="#eedfd2" stroke-width="2"/>
+    <text x="500" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#d98a1f" letter-spacing="2">2 · UNDERSTAND</text>
+    <text x="500" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#2b211c">Plant phenology</text>
+    <!-- seasonal curve -->
+    <line x1="378" y1="300" x2="622" y2="300" stroke="#d8c8ba" stroke-width="1.5"/>
+    <path d="M378 292 C 420 292, 430 210, 470 205 S 540 205, 560 250 S 600 292, 622 292" fill="none" stroke="#7a9a3a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="432" cy="246" r="6" fill="#7a9a3a"/><text x="424" y="252" font-size="12" fill="#5d6f2f" text-anchor="end">green-up</text>
+    <circle cx="500" cy="203" r="6" fill="#d98a1f"/>
+    <g fill="#d98a1f" opacity=".85"><circle cx="512" cy="188" r="2.5"/><circle cx="522" cy="180" r="2"/><circle cx="506" cy="176" r="2"/><circle cx="530" cy="170" r="1.6"/><circle cx="517" cy="166" r="1.6"/></g>
+    <text x="538" y="186" font-size="12" fill="#a0600f">pollen</text>
+    <circle cx="572" cy="268" r="6" fill="#c0502f"/><text x="638" y="248" font-size="12" fill="#9f3f23" text-anchor="end">senescence</text>
+    <text x="500" y="320" text-anchor="middle" font-size="11" fill="#8a7a70">season →</text>
+    <g font-size="14" fill="#2b211c">
+      <text x="372" y="356">• Species-specific timing</text>
+      <text x="372" y="382">• Pollen cone density &amp; production</text>
+      <text x="372" y="408">• Dryland responses to drought &amp; heat</text>
+      <text x="372" y="434">• Invasive species signals</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="680" y="108" width="300" height="360" rx="18" fill="#fff" stroke="#eedfd2" stroke-width="2"/>
+    <text x="830" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#d98a1f" letter-spacing="2">3 · ACT</text>
+    <text x="830" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#2b211c">Forecasts &amp; impacts</text>
+    <g font-size="14" fill="#2b211c">
+      <rect x="702" y="192" width="256" height="58" rx="12" fill="#fbe6dc"/>
+      <text x="720" y="216" font-weight="600" fill="#9f3f23">Pollen forecasting</text>
+      <text x="720" y="237" font-size="13" fill="#6b5d55">PollenCAST cedar-fever alerts</text>
+      <rect x="702" y="262" width="256" height="58" rx="12" fill="#fcefd6"/>
+      <text x="720" y="286" font-weight="600" fill="#8a560f">Forecast accountability</text>
+      <text x="720" y="307" font-size="13" fill="#6b5d55">How good are commercial apps?</text>
+      <rect x="702" y="332" width="256" height="58" rx="12" fill="#eef0e0"/>
+      <text x="720" y="356" font-weight="600" fill="#55682a">Land management</text>
+      <text x="720" y="377" font-size="13" fill="#6b5d55">Rangelands &amp; drylands</text>
+    </g>
+    <text x="830" y="430" text-anchor="middle" font-size="13" fill="#6b5d55">Science that helps people</text>
+    <text x="830" y="448" text-anchor="middle" font-size="13" fill="#6b5d55">breathe easier and plan ahead</text>
+  </g>
+
+  <!-- flow arrows -->
+  <path d="M322 288 h24" stroke="#c0502f" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M652 288 h24" stroke="#c0502f" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- method band -->
+  <rect x="20" y="490" width="960" height="50" rx="25" fill="#2b211c"/>
+  <text x="500" y="521" text-anchor="middle" fill="#fdf8f2" font-size="16" font-weight="500">Time-series analysis · data fusion · machine learning · ground truth</text>
+</svg>
+</figure>
