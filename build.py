@@ -3,13 +3,19 @@
 Edit the content below, then run:  python3 build.py
 Shared look lives in assets/style.css; the research diagram in partials_concept.svg.html.
 """
+import html
+import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+SITE = "https://yuxialiu-rs.github.io"
 EMAIL = "yl4369@cornell.edu"
+SCHOLAR = "https://scholar.google.com/citations?user=F8yXSr0AAAAJ"
 LINKEDIN = "#"  # TODO: paste LinkedIn profile URL
-SCHOLAR = "#"   # TODO: paste Google Scholar URL
-CV_PDF = ""     # TODO: e.g. "assets/YuxiaLiu_CV.pdf" (public version: no phone / home address)
+CV_PDF = "assets/YuxiaLiu_CV.pdf"  # public copy: phone and home address removed
+CV_UPDATED = "December 2026"
+ME = "Liu, Y."
 
 NAV = [
     ("index.html", "Overview"),
@@ -20,16 +26,22 @@ NAV = [
 ]
 
 
+def ext(href):
+    return ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+
+
 def nav(current):
     items = "".join(
-        f'<a href="{href}"{" class=\"active\"" if href == current else ""}>{label}</a>'
-        for href, label in NAV
+        f'<a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == current else ""}>{label}</a>'
+        for h, label in NAV
     )
-    items += f'<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>'
+    items += f'<a href="{LINKEDIN}"{ext(LINKEDIN)}>LinkedIn ↗</a>'
     return f"""<header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html">Yuxia Liu</a>
-    <nav>{items}</nav>
+    <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Open menu">
+    <label for="navtoggle" class="burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav aria-label="Main">{items}</nav>
   </div>
 </header>"""
 
@@ -37,28 +49,75 @@ def nav(current):
 CREDIT = ('<div class="bgcredit">Background: <i>Panoramic Landscape near the River Moselle</i>, '
           'National Gallery of Art, Washington.</div>')
 
-FOOTER = f"""<footer class="panel">
+FOOTER = f"""<footer class="site">
   <div class="wrap">
-    <a href="mailto:{EMAIL}">{EMAIL}</a> · Cornell University · Ithaca, NY<br>
-    © 2026 Yuxia Liu
+    <div>
+      <div class="name">Yuxia Liu</div>
+      <div>School of Integrative Plant Science · Cornell University · Ithaca, NY</div>
+      <div><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    </div>
+    <div class="social">
+      <a href="mailto:{EMAIL}">Email</a>
+      <a href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="{LINKEDIN}"{ext(LINKEDIN)}>LinkedIn</a>
+      <a href="{CV_PDF}">CV (PDF)</a>
+    </div>
+    <div class="fine">© 2026 Yuxia Liu · Background painting: <i>Panoramic Landscape near the River Moselle</i>, National Gallery of Art, Washington.</div>
   </div>
 </footer>"""
 
+SCRIPT = """<script>
+// reveal on scroll
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e)});})();
+// filter chips: <div class="chips" data-target="#id">, items carry data-tags
+document.querySelectorAll('.chips').forEach(function(bar){
+  var items=document.querySelectorAll(bar.dataset.target+' [data-tags]');
+  bar.addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;
+    bar.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});
+    var f=b.dataset.f;items.forEach(function(it){it.classList.toggle('hidden',f!=='all'&&it.dataset.tags.split(' ').indexOf(f)<0)});
+    document.querySelectorAll(bar.dataset.target+' [data-group]').forEach(function(g){
+      g.classList.toggle('hidden',!g.parentElement.querySelector('[data-group-items=\"'+g.dataset.group+'\"] [data-tags]:not(.hidden)'))});
+  });
+});
+</script>"""
 
-def page(filename, title, body, description="Yuxia Liu: remote sensing, ecosystem services and One Health."):
-    html = f"""<!doctype html>
+PERSON_LD = json.dumps({
+    "@context": "https://schema.org", "@type": "Person", "name": "Yuxia Liu",
+    "url": SITE + "/", "image": SITE + "/assets/portrait.jpg", "email": "mailto:" + EMAIL,
+    "jobTitle": "Postdoctoral Associate",
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "Cornell University"},
+    "alumniOf": ["University of Technology Sydney", "Chinese Academy of Sciences"],
+    "knowsAbout": ["Remote sensing", "Land surface phenology", "Pollen forecasting", "Ecosystem services", "One Health"],
+    "sameAs": [u for u in [SCHOLAR, LINKEDIN] if u.startswith("http")],
+})
+
+
+def page(filename, title, body, description):
+    url = SITE + "/" + ("" if filename == "index.html" else filename)
+    html_doc = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#c0502f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="assets/portrait.jpg">
+<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{PERSON_LD}</script>
 </head>
 <body>
 {nav(filename)}
@@ -66,30 +125,36 @@ def page(filename, title, body, description="Yuxia Liu: remote sensing, ecosyste
 {body}
 </main>
 {FOOTER}
+{SCRIPT}
 </body>
 </html>
 """
-    (ROOT / filename).write_text(html, encoding="utf-8")
+    (ROOT / filename).write_text(html_doc, encoding="utf-8")
     print("wrote", filename)
 
 
-def banner(heading):
-    """Slim painting banner used at the top of every sub-page."""
+def banner(heading, sub=""):
+    sub_html = f'<p class="sub">{sub}</p>' if sub else ""
     return f"""<div class="hero hero-slim">
   <div class="wrap"><div>
     <div class="eyebrow">Yuxia Liu</div>
     <h1>{heading}</h1>
+    {sub_html}
   </div></div>
 </div>"""
 
 
-def section(inner):
-    return f'<div class="panel"><section style="border-top:0"><div class="wrap">\n{inner}\n</div></section></div>'
+def section(inner, first=True):
+    style = ' style="border-top:0"' if first else ""
+    return f'<div class="panel"><section{style}><div class="wrap">\n{inner}\n</div></section></div>'
 
 
-# ---------------------------------------------------------------- Overview
+def bold_me(authors):
+    return authors.replace(ME, f"<b>{ME}</b>")
+
+
+# ======================================================================= Overview
 concept = (ROOT / "partials_concept.svg.html").read_text(encoding="utf-8")
-cv_button = f'<a class="btn" href="{CV_PDF or "cv.html"}">CV</a>'
 page("index.html", "Yuxia Liu · Remote Sensing, Ecosystem Services & One Health", f"""
 <div class="hero">
   <div class="wrap">
@@ -101,120 +166,290 @@ page("index.html", "Yuxia Liu · Remote Sensing, Ecosystem Services & One Health
         <a class="btn primary" href="research.html">Research</a>
         <a class="btn" href="publications.html">Publications</a>
         <a class="btn" href="news.html">News</a>
-        {cv_button}
-        <a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="cv.html">CV</a>
+        <a class="btn" href="{LINKEDIN}"{ext(LINKEDIN)}>LinkedIn</a>
       </div>
       {CREDIT}
     </div>
-    <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Yuxia Liu">
+    <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Yuxia Liu" width="300" height="300">
   </div>
 </div>
-{section('<h2>My research at a glance</h2>' + concept)}
-""")
+{section('<h2 class="reveal">My research at a glance</h2><div class="reveal">' + concept + '</div>')}
+""", "Yuxia Liu is a remote sensing scientist at Cornell University studying plant phenology, pollen forecasting, ecosystem services and One Health.")
 
-# ---------------------------------------------------------------- Research
-page("research.html", "Research · Yuxia Liu", banner("Research") + section("""
-<div class="cards">
-  <div class="card">
-    <span class="tag gold">Pollen</span>
-    <h3>Pollen forecasting: PollenCAST</h3>
-    <p>A NASA-funded alert system for Cupressaceae (mountain cedar) pollen in Texas. We combine UAV and satellite imagery (Sentinel-2, PlanetScope, WorldView) to detect juniper pollen cone density, the foundation for landscape-scale pollen production estimates and forecasts.</p>
-  </div>
-  <div class="card">
-    <span class="tag gold">One Health</span>
-    <h3>How good are commercial pollen forecasts?</h3>
-    <p>Millions of people check pollen apps every day. We compared four commercial platforms against observations from 25 National Allergy Bureau stations across the U.S. and found only modest accuracy, which makes the case for open, process-based forecasts.</p>
-  </div>
-  <div class="card">
-    <span class="tag">Phenology</span>
-    <h3>Species-specific phenology from space</h3>
-    <p>Using daily 3 m PlanetScope imagery and infrared-enabled PhenoCams to detect phenology at the level of individual plant species in semi-arid rangelands of the western U.S.</p>
-  </div>
-  <div class="card">
-    <span class="tag">Drylands</span>
-    <h3>30 m land surface phenology in drylands</h3>
-    <p>Fusing Harmonized Landsat and Sentinel-2 (HLS) with PhenoCam time series for U.S. drylands, where sparse vegetation and subtle growth signals make phenology hard to detect. Comparing PlanetScope, HLS, and VIIRS to understand how heterogeneity and scale shape what we observe.</p>
-  </div>
-  <div class="card">
-    <span class="tag">Climate extremes</span>
-    <h3>Drought, heat, and dryland ecosystems</h3>
-    <p>Exploring how compound drought and heat events affect dryland phenology, and how phenological signals can help track invasive species.</p>
-  </div>
-  <div class="card">
-    <span class="tag gold">Urban health</span>
-    <h3>Pollen sources in cities</h3>
-    <p>Mapping where and when grass pollen sources green up in urban landscapes with 10 m Sentinel-2 data. This work started during my Ph.D. in Sydney, Australia.</p>
-  </div>
-</div>
-"""))
+# ======================================================================= Research
+# Each project: thumb, title, plain-language subtitle, tags, status line, authors, links
+TAG_LABEL = {"featured": "Featured", "first": "First-author", "pollen": "Pollen & health",
+             "phen": "Phenology", "dry": "Drylands", "ongoing": "Ongoing"}
+TAG_CLASS = {"pollen": "t-pollen", "phen": "t-phen", "dry": "t-dry", "ongoing": "t-ongoing"}
 
-# ---------------------------------------------------------------- Publications
-PUBS = [
-    ("Enhancing dryland land surface phenology by fusing Harmonized Landsat and Sentinel-2 with PhenoCam time series",
-     "<b class=\"me\">Liu, Y.</b>, Zhang, X., Ye, Y., Shen, Y., An, S.", "Remote Sensing of Environment", "2026, 345, 115588"),
-    ("Towards operational tracking of weekly crop progress using VIIRS land surface phenology product across the continental United States",
-     "Malik, N. A., Zhang, X., Shen, Y., Yang, Z., Ye, Y., <b class=\"me\">Liu, Y.</b>", "ISPRS Journal of Photogrammetry and Remote Sensing", "2026, 234, 337–354"),
-    ("Long-term trends in global natural vegetation greenness rate and its climatic drivers in a warming world",
-     "An, S., Zhang, X., Ye, Y., Tran, K., <b class=\"me\">Liu, Y.</b>", "Journal of Geophysical Research: Biogeosciences", "2026"),
-    ("Heterogeneous land surface phenology challenges the comparison among PlanetScope, HLS, and VIIRS detections in semi-arid rangelands",
-     "<b class=\"me\">Liu, Y.</b>, Zhang, X., Tran, K.H., Ye, Y., Shen, Y., An, S.", "Agricultural and Forest Meteorology", "2025, 366, 110497"),
-    ("An insight into long-term continuity in global land surface phenology: A comparative analysis of MODIS and VIIRS products",
-     "Tran, K.H., Zhang, X., Ye, Y., Henebry, G.M., Friedl, M.A., Shen, Y., <b class=\"me\">Liu, Y.</b>, An, S., Gao, S.", "Remote Sensing of Environment", "2025, 331, 115024"),
-    ("A transformer-based model for detecting land surface phenology from the irregular harmonized Landsat and Sentinel-2 time series across the United States",
-     "Tran, H.K., Zhang, X., Shen, Y., Ye, Y., <b class=\"me\">Liu, Y.</b>, An, S.", "Remote Sensing of Environment", "2025, 320, 114656"),
-    ("Near real-time corn and soybean mapping at field-scale by blending crop phenometrics with growth magnitude from multiple temporal and spatial satellite observation",
-     "Shen, Y., Zhang, X., Tran, H.K., Ye, Y., Gao, S., <b class=\"me\">Liu, Y.</b>, An, S.", "Remote Sensing of Environment", "2025, 318, 114605"),
-    ("Evaluation of PlanetScope-detected plant-specific phenology using infrared-enabled PhenoCam observations in semi-arid ecosystems",
-     "<b class=\"me\">Liu, Y.</b>, Zhang, X., Shen, Y., Ye, Y., Gao, S., Tran, H.K.", "ISPRS Journal of Photogrammetry and Remote Sensing", "2024, 210, 242–259"),
-    ("Informing spatial distributions and temporal variations of grass pollen sources in urban landscapes using 10 m Sentinel-2 data",
-     "<b class=\"me\">Liu, Y.</b>, Huete, A., Xie, Q., Davies, M.J., Beggs, J.P., Abdollahi, A., Pradhan, B., Zhang, X.", "Research Square (preprint)", "2024"),
-    ("Floating in the air: forecasting allergenic pollen concentration for managing urban public health",
-     "Zhu, X., Ma, X., Zhang, Z., <b class=\"me\">Liu, Y.</b>, Luo, Y., Yan, K., Pei, T., Huete, A.", "International Journal of Digital Earth", "2024, 17(1)"),
-    ("A holistic big data approach to understand and manage increasing pollen-induced respiratory allergies under global change",
-     "Ma, X., Huete, A., <b class=\"me\">Liu, Y.</b>, Nguyen, H., Miura, T., Chen, M., Li, X., Asrar, G.", "Global Change Biology", "2024, 30(8), e17451"),
-    ("Analyzing GOES-R ABI BRDF-adjusted EVI2 time series by comparing with VIIRS observations over the CONUS",
-     "Shen, Y., Zhang, X., Gao, S., Zhang, H., Schaaf, C., Wang, W., Ye, Y., <b class=\"me\">Liu, Y.</b>, Tran, H.K.", "Remote Sensing of Environment", "2024, 302, 113972"),
-    ("HP-LSP: A reference of land surface phenology from fused Harmonized Landsat and Sentinel-2 with PhenoCam data",
-     "Tran, H.K., Zhang, X., Ye, Y., Shen, Y., Gao, S., <b class=\"me\">Liu, Y.</b>, Richardson, A.D.", "Scientific Data", "2023, 10, 691"),
-    ("Developing an operational algorithm for near-real-time monitoring of crop progress at field scales by fusing harmonized Landsat and Sentinel-2 time series with geostationary satellite observations",
-     "Shen, Y., Zhang, X., Yang, Z., Ye, Y., Wang, J., Gao, S., <b class=\"me\">Liu, Y.</b>, Wang, W., Tran, H.K., Ju, J.", "Remote Sensing of Environment", "2023, 296, 113729"),
-    ("Monitoring nature's calendar from space: Emerging topics in land surface phenology and associated opportunities for science applications",
-     "Ma, X., Zhu, X., Xie, Q., Jin, J., Zhou, Y., Luo, Y., <b class=\"me\">Liu, Y.</b>, Tian, J., Zhao, Y.", "Global Change Biology", "2022, 28, 7186–7204"),
-    ("Short-time-series grassland mapping using Sentinel-2 imagery and deep learning-based architecture",
-     "Abdollahi, A., <b class=\"me\">Liu, Y.</b>, Pradhan, B., Huete, A., Dikshit, A., Tran, N.N.", "The Egyptian Journal of Remote Sensing and Space Science", "2022, 25, 673–685"),
-    ("Improved modelling of land surface phenology using MODIS land surface reflectance and temperature at evergreen needleleaf forests of central North America",
-     "<b class=\"me\">Liu, Y.</b>, Wu, C., Peng, D., Xu, S., Gonsamo, A., Jassal, R.S., Arain, M.A., Lu, L., Fang, B., Chen, J.M.", "Remote Sensing of Environment", "2016, 176, 152–162"),
+PROJECTS = [
+    dict(slug="pollencast", tags="featured first pollen ongoing",
+         title="Mapping the pollen behind cedar fever",
+         sub="Every winter, Ashe juniper releases clouds of pollen across central Texas. For the NASA-funded PollenCAST project, we count juniper pollen cones from drones and calibrate WorldView, PlanetScope and Sentinel-2 imagery to them. The result is a landscape-scale estimate of pollen production that can feed an operational pollen alert system.",
+         status="Ongoing · NASA PollenCAST · Oral talk at AGU26, Dec 2026",
+         authors="Liu, Y., Katz, D.S.W., Zonnevylle, H., Foroutan, H., Crimmins, T., Zhu, K., Jarvis, A.",
+         links=[]),
+    dict(slug="forecast_accuracy", tags="featured first pollen",
+         title="How good is your pollen app?",
+         sub="We compared four commercial pollen forecasts against measurements from 25 National Allergy Bureau stations from 2022 to 2025. Correlations ranged from only 0.3 to 0.5, which makes the case for open, process-based forecasts.",
+         status="Poster at AGU26, Dec 2026",
+         authors="Liu, Y., Zonnevylle, H., Katz, D.",
+         links=[]),
+    dict(slug="dryland_lsp", tags="featured first phen dry",
+         title="Sharper phenology for sparse drylands",
+         sub="Fusing Harmonized Landsat and Sentinel-2 with PhenoCam time series gives more reliable 30 m land surface phenology across western U.S. drylands.",
+         status="Remote Sensing of Environment, 2026",
+         authors="Liu, Y., Zhang, X., Shen, Y., Ye, Y., An, S.",
+         links=[("Paper", "https://doi.org/10.1016/j.rse.2026.115588"), ("Data & code", "https://doi.org/10.62812/ceex1495")]),
+    dict(slug="multiscale_lsp", tags="first phen dry",
+         title="When satellites disagree about spring",
+         sub="Heterogeneous rangelands make phenology from PlanetScope (3 m), HLS (30 m) and VIIRS (500 m) hard to compare. We show why, and what that means for scaling.",
+         status="Agricultural and Forest Meteorology, 2025",
+         authors="Liu, Y., Zhang, X., Tran, K.H., Ye, Y., Shen, Y., An, S.",
+         links=[("Paper", "https://doi.org/10.1016/j.agrformet.2025.110497")]),
+    dict(slug="planetscope_species", tags="first phen dry",
+         title="Phenology, one plant type at a time",
+         sub="Daily 3 m PlanetScope imagery, checked against infrared-enabled PhenoCams, tracks the seasons of grasses, shrubs and trees separately in semi-arid ecosystems.",
+         status="ISPRS Journal of Photogrammetry and Remote Sensing, 2024",
+         authors="Liu, Y., Zhang, X., Shen, Y., Ye, Y., Gao, S., Tran, H.K.",
+         links=[("Paper", "https://doi.org/10.1016/j.isprsjprs.2024.03.017")]),
+    dict(slug="urban_pollen", tags="first pollen",
+         title="Where does city pollen come from?",
+         sub="Mapping urban grass pollen sources and when they green up, using 10 m Sentinel-2 data in Sydney, Australia.",
+         status="Preprint, Research Square, 2024",
+         authors="Liu, Y., Huete, A., Xie, Q., Davies, M.J., Beggs, J.P., Abdollahi, A., Pradhan, B., Zhang, X.",
+         links=[("Preprint", "https://doi.org/10.21203/rs.3.rs-3894828/v1")]),
+    dict(slug="heat", tags="phen dry ongoing",
+         title="Drylands under compound drought and heat",
+         sub="How co-occurring drought and heat extremes shift the green-up and die-back of dryland vegetation.",
+         status="Ongoing",
+         authors="Liu, Y.",
+         links=[]),
+    dict(slug="invasive", tags="phen dry ongoing",
+         title="Phenology as a fingerprint for invaders",
+         sub="Invasive plants often green up and dry out on their own schedule. We use that timing to detect and track them across drylands.",
+         status="Ongoing",
+         authors="Liu, Y.",
+         links=[]),
 ]
-pub_items = "\n".join(
-    f'<li><div class="title">{t}</div><div class="meta">{a} · <i>{j}</i>, {y}</div></li>' for t, a, j, y in PUBS
-)
-page("publications.html", "Publications · Yuxia Liu", banner("Publications") + section(f"""
-<p class="note" style="margin-top:0">Journal articles and preprints, newest first. My name is in bold.</p>
-<ul class="pubs">
-{pub_items}
-</ul>
-"""))
 
-# ---------------------------------------------------------------- News
+
+def tag_html(tags):
+    out = []
+    for t in tags.split():
+        if t in ("featured", "first"):
+            continue
+        out.append(f'<span class="tag {TAG_CLASS.get(t, "")}">{TAG_LABEL[t]}</span>')
+    return '<div class="tags">' + "".join(out) + "</div>"
+
+
+def proj_links(p):
+    return "".join(f'<a class="mini" href="{u}" target="_blank" rel="noopener">{l} ↗</a>' for l, u in p["links"])
+
+
+def proj_card(p):
+    return f"""<article class="proj reveal" data-tags="{p['tags']}">
+  <div class="thumb"><img src="assets/research/{p['slug']}.jpg" alt="" loading="lazy" width="800" height="500"></div>
+  <div class="body">
+    {tag_html(p['tags'])}
+    <h3>{p['title']}</h3>
+    <p class="subt">{p['sub']}</p>
+    <div class="status">{p['status']}</div>
+    <div class="authors">{bold_me(p['authors'])}</div>
+    <div class="plinks">{proj_links(p)}</div>
+  </div>
+</article>"""
+
+
+lead = PROJECTS[0]
+GRID = PROJECTS[1:]
+chip_keys = ["all", "first", "pollen", "phen", "dry", "ongoing"]
+chips = "".join(
+    f'<button class="chip" data-f="{k}" aria-pressed="{str(k == "all").lower()}">'
+    f'{"All" if k == "all" else TAG_LABEL[k]}<span class="n">'
+    f'{len(GRID) if k == "all" else sum(k in p["tags"].split() for p in GRID)}</span></button>'
+    for k in chip_keys)
+
+page("research.html", "Research · Yuxia Liu", banner(
+    "Research",
+    "When plants green up, flower and release pollen, and what climate change is doing to that timing.") + section(f"""
+<p class="lede reveal">My research follows the timing of plant life, from single shrubs to whole continents. I combine PhenoCams, drones and satellites with machine learning to answer questions that matter beyond ecology: how much forage a rangeland will produce, how drylands respond to drought and heat, and when the next pollen season will hit people with allergies.</p>
+
+<article class="feature proj reveal">
+  <div class="thumb"><img src="assets/research/{lead['slug']}_feature.jpg" alt="Drone, WorldView and Sentinel-2 views of the same juniper woodland" loading="lazy"></div>
+  <div class="body">
+    <div class="kicker">Current project · NASA PollenCAST</div>
+    <h3>{lead['title']}</h3>
+    <p class="subt">{lead['sub']}</p>
+    <div class="status">{lead['status']}</div>
+    <div class="authors">{bold_me(lead['authors'])}</div>
+  </div>
+</article>
+
+<h2 class="reveal" style="margin-bottom:16px">Projects</h2>
+<div class="chips" data-target="#projects" role="group" aria-label="Filter projects">{chips}</div>
+<div id="projects" class="proj-grid">
+{chr(10).join(proj_card(p) for p in GRID)}
+</div>
+"""), "Research by Yuxia Liu: pollen forecasting, dryland land surface phenology, and multi-scale remote sensing with PhenoCams, drones and satellites.")
+
+# ======================================================================= Publications
+# (year, title, authors, venue, details, doi or url, kind)  kind: article | preprint | report
+PUBS = [
+    (2027, "Phenological variations in canopy greenness across Amazon evergreen forests observed from GOES-16 ABI",
+     "Gao, S., Zhang, X., Ye, Y., Liu, Y., An, S., Shen, Y.", "Agricultural and Forest Meteorology", "393, 111645",
+     "https://doi.org/10.1016/j.agrformet.2026.111645", "article"),
+    (2026, "Enhanced land surface phenology detections in the western U.S. drylands by fusing harmonized Landsat and Sentinel-2 observations with near-surface PhenoCam time series",
+     "Liu, Y., Zhang, X., Shen, Y., Ye, Y., An, S.", "Remote Sensing of Environment", "345, 115588",
+     "https://doi.org/10.1016/j.rse.2026.115588", "article"),
+    (2026, "Irrigation drives dryland productivity gains in Asian endorheic basins",
+     "Zhu, X., Cao, C., Ma, X., Huete, A., Gao, S., Liu, Y., Gao, S., Migliavacca, M., Luo, Y., Li, Y., Liang, Y., Luo, K., Yan, K., Yang, W.",
+     "Communications Earth & Environment", "7", "https://doi.org/10.1038/s43247-026-03989-9", "article"),
+    (2026, "Reversal of temperature sensitivity in vegetation greenness rates along aridity gradients across global ecoregions",
+     "An, S., Zhang, X., Henebry, G.M., Chen, A., Ye, Y., Liu, Y., Tran, K., Shen, Y., Li, F.", "Earth's Future", "14(9), e2026EF008814",
+     "https://doi.org/10.1029/2026EF008814", "article"),
+    (2026, "Towards operational tracking of weekly crop progress using VIIRS land surface phenology product across the continental United States",
+     "Malik, N.A., Zhang, X., Shen, Y., Yang, Z., Ye, Y., Liu, Y.", "ISPRS Journal of Photogrammetry and Remote Sensing", "234, 337–354",
+     "https://doi.org/10.1016/j.isprsjprs.2026.02.032", "article"),
+    (2026, "Long-term trends in global natural vegetation greenness rate and its climatic drivers in a warming world",
+     "An, S., Zhang, X., Ye, Y., Tran, K., Liu, Y.", "Journal of Geophysical Research: Biogeosciences", "",
+     "https://doi.org/10.1029/2025JG009089", "article"),
+    (2025, "Development of an enhanced hybrid piecewise logistic model for retrieving land surface phenology in drylands",
+     "Ye, Y., Zhang, X., Wang, J., Tran, K., Liu, Y., Shen, Y., Gao, S., An, S.", "Remote Sensing of Environment", "330, 114982",
+     "https://doi.org/10.1016/j.rse.2025.114982", "article"),
+    (2025, "An insight into long-term continuity in global land surface phenology: A comparative analysis of MODIS and VIIRS products",
+     "Tran, K.H., Zhang, X., Ye, Y., Henebry, G.M., Friedl, M.A., Shen, Y., Liu, Y., An, S., Gao, S.", "Remote Sensing of Environment", "331, 115024",
+     "https://doi.org/10.1016/j.rse.2025.115024", "article"),
+    (2025, "Heterogeneous land surface phenology challenges the comparison among PlanetScope, HLS, and VIIRS detections in semi-arid rangelands",
+     "Liu, Y., Zhang, X., Tran, K.H., Ye, Y., Shen, Y., An, S.", "Agricultural and Forest Meteorology", "366, 110497",
+     "https://doi.org/10.1016/j.agrformet.2025.110497", "article"),
+    (2025, "A transformer-based model for detecting land surface phenology from the irregular harmonized Landsat and Sentinel-2 time series across the United States",
+     "Tran, H.K., Zhang, X., Shen, Y., Ye, Y., Liu, Y., An, S.", "Remote Sensing of Environment", "320, 114656",
+     "https://doi.org/10.1016/j.rse.2025.114656", "article"),
+    (2025, "Near real-time corn and soybean mapping at field-scale by blending crop phenometrics with growth magnitude from multiple temporal and spatial satellite observations",
+     "Shen, Y., Zhang, X., Tran, H.K., Ye, Y., Gao, S., Liu, Y., An, S.", "Remote Sensing of Environment", "318, 114605",
+     "https://doi.org/10.1016/j.rse.2025.114605", "article"),
+    (2024, "Evaluation of PlanetScope-detected plant-specific phenology using infrared-enabled PhenoCam observations in semi-arid ecosystems",
+     "Liu, Y., Zhang, X., Shen, Y., Ye, Y., Gao, S., Tran, H.K.", "ISPRS Journal of Photogrammetry and Remote Sensing", "210, 242–259",
+     "https://doi.org/10.1016/j.isprsjprs.2024.03.017", "article"),
+    (2024, "Informing spatial distributions and temporal variations of grass pollen sources in urban landscapes using 10 m Sentinel-2 data",
+     "Liu, Y., Huete, A., Xie, Q., Davies, M.J., Beggs, J.P., Abdollahi, A., Pradhan, B., Zhang, X.", "Research Square (preprint)", "",
+     "https://doi.org/10.21203/rs.3.rs-3894828/v1", "preprint"),
+    (2024, "Floating in the air: forecasting allergenic pollen concentration for managing urban public health",
+     "Zhu, X., Ma, X., Zhang, Z., Liu, Y., Luo, Y., Yan, K., Pei, T., Huete, A.", "International Journal of Digital Earth", "17(1)",
+     "https://doi.org/10.1080/17538947.2024.2306894", "article"),
+    (2024, "A holistic big data approach to understand and manage increasing pollen-induced respiratory allergies under global change",
+     "Ma, X., Huete, A., Liu, Y., Nguyen, H., Miura, T., Chen, M., Li, X., Asrar, G.", "Global Change Biology", "30(8), e17451",
+     "https://doi.org/10.1111/gcb.17451", "article"),
+    (2024, "Analyzing GOES-R ABI BRDF-adjusted EVI2 time series by comparing with VIIRS observations over the CONUS",
+     "Shen, Y., Zhang, X., Gao, S., Zhang, H., Schaaf, C., Wang, W., Ye, Y., Liu, Y., Tran, H.K.", "Remote Sensing of Environment", "302, 113972",
+     "https://doi.org/10.1016/j.rse.2023.113972", "article"),
+    (2023, "HP-LSP: A reference of land surface phenology from fused Harmonized Landsat and Sentinel-2 with PhenoCam data",
+     "Tran, H.K., Zhang, X., Ye, Y., Shen, Y., Gao, S., Liu, Y., Richardson, A.D.", "Scientific Data", "10, 691",
+     "https://doi.org/10.1038/s41597-023-02605-1", "article"),
+    (2023, "Developing an operational algorithm for near-real-time monitoring of crop progress at field scales by fusing harmonized Landsat and Sentinel-2 time series with geostationary satellite observations",
+     "Shen, Y., Zhang, X., Yang, Z., Ye, Y., Wang, J., Gao, S., Liu, Y., Wang, W., Tran, H.K., Ju, J.", "Remote Sensing of Environment", "296, 113729",
+     "https://doi.org/10.1016/j.rse.2023.113729", "article"),
+    (2022, "Monitoring nature's calendar from space: Emerging topics in land surface phenology and associated opportunities for science applications",
+     "Ma, X., Zhu, X., Xie, Q., Jin, J., Zhou, Y., Luo, Y., Liu, Y., Tian, J., Zhao, Y.", "Global Change Biology", "28, 7186–7204",
+     "https://doi.org/10.1111/gcb.16436", "article"),
+    (2022, "Short-time-series grassland mapping using Sentinel-2 imagery and deep learning-based architecture",
+     "Abdollahi, A., Liu, Y., Pradhan, B., Huete, A., Dikshit, A., Tran, N.N.", "The Egyptian Journal of Remote Sensing and Space Science", "25, 673–685",
+     "https://doi.org/10.1016/j.ejrs.2022.06.002", "article"),
+    (2022, "Fairwater Living Laboratory Milestone 4: UTS research report outcomes for energy, network demand, residents and community, resilience, urban heat effects and commerciality",
+     "Thomas, L., Wilkinson, S.J., Wyndham, J., Huete, A., Biloria, N., Woods, A., Kalali, P., Powles, R., Srivastava, A., Liu, Y., Bulut, M., Dritsa, D., Runck, M., Dwyer, S.",
+     "University of Technology Sydney, technical report", "", "", "report"),
+    (2016, "Improved modelling of land surface phenology using MODIS land surface reflectance and temperature at evergreen needleleaf forests of central North America",
+     "Liu, Y., Wu, C., Peng, D., Xu, S., Gonsamo, A., Jassal, R.S., Arain, M.A., Lu, L., Fang, B., Chen, J.M.", "Remote Sensing of Environment", "176, 152–162",
+     "https://doi.org/10.1016/j.rse.2016.01.021", "article"),
+]
+DATA = [
+    (2026, "HLS–PhenoCam land surface phenology: code and data release",
+     "Liu, Y., Zhang, X., Shen, Y., Ye, Y., An, S.", "South Dakota State University", "https://doi.org/10.62812/ceex1495"),
+]
+
+
+def is_first(a):
+    return a.startswith(ME)
+
+
+n_articles = sum(p[6] == "article" for p in PUBS)
+n_first = sum(is_first(p[2]) for p in PUBS)
+journals = {p[3] for p in PUBS if p[6] == "article"}
+n_rse = sum(p[3] == "Remote Sensing of Environment" for p in PUBS)
+
+
+def pub_li(y, title, authors, venue, details, link, kind):
+    tags = ["first"] if is_first(authors) else []
+    tags.append(kind)
+    t = f'<a href="{link}" target="_blank" rel="noopener">{title}</a>' if link else title
+    badge = '<span class="badge">First author</span>' if is_first(authors) else ""
+    det = f", {details}" if details else ""
+    acts = f'<a class="mini" href="{link}" target="_blank" rel="noopener">{"DOI" if "doi.org" in link else "Link"} ↗</a>' if link else ""
+    return (f'<li data-tags="all {" ".join(tags)}"><div><div class="title">{t}{badge}</div>'
+            f'<div class="meta">{bold_me(authors)} · <i>{venue}</i>{det} · {y}</div></div>'
+            f'<div class="acts">{acts}</div></li>')
+
+
+years = sorted({p[0] for p in PUBS}, reverse=True)
+groups = []
+for y in years:
+    items = "\n".join(pub_li(*p) for p in PUBS if p[0] == y)
+    groups.append(f'<div><div class="year" data-group="{y}">{y}</div><ul class="pubs" data-group-items="{y}">{items}</ul></div>')
+data_items = "\n".join(
+    f'<li><div><div class="title"><a href="{u}" target="_blank" rel="noopener">{t}</a></div>'
+    f'<div class="meta">{bold_me(a)} · {v} · {y}</div></div>'
+    f'<div class="acts"><a class="mini" href="{u}" target="_blank" rel="noopener">DOI ↗</a></div></li>'
+    for y, t, a, v, u in DATA)
+
+pchips = (f'<button class="chip" data-f="all" aria-pressed="true">All<span class="n">{len(PUBS)}</span></button>'
+          f'<button class="chip" data-f="first" aria-pressed="false">First-author<span class="n">{n_first}</span></button>'
+          f'<button class="chip" data-f="article" aria-pressed="false">Journal articles<span class="n">{n_articles}</span></button>')
+
+page("publications.html", "Publications · Yuxia Liu", banner(
+    "Publications", "Peer-reviewed work on phenology, pollen and Earth observation. My name is in bold.") + section(f"""
+<div class="stats reveal">
+  <div class="stat"><b>{n_articles}</b><span>peer-reviewed journal articles</span></div>
+  <div class="stat"><b>{n_first}</b><span>as first author</span></div>
+  <div class="stat"><b>{n_rse}</b><span>in <i>Remote Sensing of Environment</i></span></div>
+  <div class="stat"><b>{len(journals)}</b><span>journals, incl. <i>Global Change Biology</i> and <i>Scientific Data</i></span></div>
+</div>
+<p style="margin:-10px 0 24px"><a class="btn" href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar profile ↗</a></p>
+<div class="chips" data-target="#publist" role="group" aria-label="Filter publications">{pchips}</div>
+<div id="publist">
+{chr(10).join(groups)}
+</div>
+<h2 style="margin:48px 0 8px">Data &amp; code</h2>
+<ul class="pubs">{data_items}</ul>
+"""), "Publications by Yuxia Liu on land surface phenology, pollen forecasting and remote sensing, with DOI links.")
+
+# ======================================================================= News
 NEWS = [
-    ("Dec 2026", "Presented two studies at <b>AGU26</b> in San Francisco: an oral talk on detecting juniper pollen cone density with multi-scale remote sensing (PollenCAST), and a poster on the accuracy of commercial pollen forecasts across the U.S."),
-    ("2026", "New paper in <i>Remote Sensing of Environment</i>: enhancing dryland land surface phenology by fusing HLS with PhenoCam time series."),
-    ("Jan 2026", "Joined <b>Cornell University</b> as a Postdoctoral Associate with Dr. Daniel Katz, working on the NASA-funded PollenCAST project."),
-    ("Dec 2025", "Convened AGU25 session B058, <i>Land Surface Phenology: Advances in Time Series Analysis and Phenological Detection, Modelling, and Prediction</i>, in New Orleans."),
-    ("2025", "Guest editor of the <i>Remote Sensing</i> special issue “Advances in Detecting and Understanding Land Surface Phenology”."),
-    ("2025", "New paper in <i>Agricultural and Forest Meteorology</i> on how heterogeneous land surface phenology challenges comparisons among PlanetScope, HLS, and VIIRS."),
+    ("Dec 2026", True, "Presented two studies at <b>AGU26</b> in San Francisco: an oral talk on mapping juniper pollen cone density from drones to satellites (PollenCAST), and a poster on how accurate commercial pollen forecasts really are."),
+    ("Nov 2026", True, 'New first-author paper in <i>Remote Sensing of Environment</i>: fusing HLS with PhenoCam time series for sharper dryland phenology. <a href="https://doi.org/10.1016/j.rse.2026.115588" target="_blank" rel="noopener">Read it ↗</a>'),
+    ("2026", False, 'Co-authored papers out in <a href="https://doi.org/10.1029/2026EF008814" target="_blank" rel="noopener"><i>Earth\'s Future</i></a> (greenness sensitivity along aridity gradients) and <a href="https://doi.org/10.1038/s43247-026-03989-9" target="_blank" rel="noopener"><i>Communications Earth &amp; Environment</i></a> (irrigation and dryland productivity).'),
+    ("Apr 2026", False, 'Released the code and data behind our HLS–PhenoCam dryland phenology product. <a href="https://doi.org/10.62812/ceex1495" target="_blank" rel="noopener">Get the data ↗</a>'),
+    ("Jan 2026", True, "Joined <b>Cornell University</b> as a Postdoctoral Associate with Dr. Daniel Katz, working on the NASA-funded PollenCAST project."),
+    ("Dec 2025", False, "Convened AGU25 session B058, <i>Land Surface Phenology: Advances in Time Series Analysis and Phenological Detection, Modelling, and Prediction</i>, in New Orleans, and presented two talks."),
+    ("2025", False, "Guest editor of the <i>Remote Sensing</i> special issue “Advances in Detecting and Understanding Land Surface Phenology”."),
+    ("May 2025", False, 'New first-author paper in <i>Agricultural and Forest Meteorology</i> on why PlanetScope, HLS and VIIRS phenology disagree in heterogeneous rangelands. <a href="https://doi.org/10.1016/j.agrformet.2025.110497" target="_blank" rel="noopener">Read it ↗</a>'),
 ]
 news_items = "\n".join(
-    f'<div class="tl"><div class="yr">{d}</div><div>{t}</div></div>' for d, t in NEWS
-)
-page("news.html", "News · Yuxia Liu", banner("News") + section(f'<div class="timeline">\n{news_items}\n</div>'))
+    f'<div class="item reveal{" hl" if hl else ""}"><div class="d">{d}</div><div class="t">{t}</div></div>' for d, hl, t in NEWS)
+page("news.html", "News · Yuxia Liu", banner("News", "Talks, papers and milestones.")
+     + section(f'<div class="news">\n{news_items}\n</div>'),
+     "News from Yuxia Liu: talks, new papers and milestones in phenology and pollen research.")
 
-# ---------------------------------------------------------------- CV
-cv_dl = f'<p><a class="btn primary" href="{CV_PDF}">Download full CV (PDF)</a></p>' if CV_PDF else ""
+# ======================================================================= CV
 page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
-{cv_dl}
-<h2>Experience &amp; education</h2>
-<div class="timeline">
+<div class="cvcta reveal">
+  <div><h2>Full CV</h2><div>Appointments, publications, talks, service and awards. Updated {CV_UPDATED}.</div></div>
+  <a class="btn" href="{CV_PDF}" target="_blank" rel="noopener">Download CV (PDF)</a>
+</div>
+
+<h2 class="reveal">Experience &amp; education</h2>
+<div class="timeline reveal">
   <div class="tl"><div class="yr">2026 – now</div><div><div class="what">Postdoctoral Associate</div><div class="where">School of Integrative Plant Science, Cornell University, with Dr. Daniel Katz</div></div></div>
   <div class="tl"><div class="yr">2022 – 2026</div><div><div class="what">Postdoctoral Research Associate</div><div class="where">Geospatial Sciences Center of Excellence, South Dakota State University, with Dr. Xiaoyang Zhang</div></div></div>
   <div class="tl"><div class="yr">2017 – 2022</div><div><div class="what">Ph.D., Geographic Information Systems</div><div class="where">University of Technology Sydney, Australia, with Dr. Alfredo Huete</div></div></div>
@@ -222,7 +457,14 @@ page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
   <div class="tl"><div class="yr">2010 – 2014</div><div><div class="what">B.S., Geographic Information Systems</div><div class="where">Xi’an University of Science and Technology, China</div></div></div>
 </div>
 
-<div class="two" style="margin-top:48px">
+<h2 class="reveal" style="margin-top:52px">Research projects</h2>
+<div class="grants reveal">
+  <div class="grant"><b>Pollen: Cupressaceae Alert System for Texas (PollenCAST)</b><div class="who">NASA · Cornell University · 2026 – present</div></div>
+  <div class="grant"><b>Detection of species-specific plant phenology from PlanetScope time series for rangeland management of the western United States</b><div class="who">NASA · Co-Investigator · South Dakota State University</div></div>
+  <div class="grant"><b>Investigation of PlanetScope time series observations for detecting land surface phenology in the semiarid western United States</b><div class="who">NASA · South Dakota State University</div></div>
+</div>
+
+<div class="two reveal" style="margin-top:52px">
   <div>
     <h3 style="margin-bottom:14px">Selected presentations</h3>
     <ul class="plain">
@@ -230,7 +472,7 @@ page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
       <li>AGU 2026, San Francisco (poster): Assessing the accuracy of commercial pollen forecasts across the contiguous U.S.</li>
       <li>AGU 2025, New Orleans: Species-specific plant phenology from PlanetScope in arid and semiarid rangelands</li>
       <li>AGU 2025, New Orleans: Fusing HLS with PhenoCam for dryland phenology</li>
-      <li>AGU 2024, Washington D.C.: Multi-scale LSP from PlanetScope, HLS, and VIIRS</li>
+      <li>AGU 2024, Washington D.C. (poster): Multi-scale LSP from PlanetScope, HLS, and VIIRS</li>
       <li>EGU 2020, Vienna (oral): Multi-scale phenology from time-lapse cameras to Sentinel-2 and MODIS</li>
     </ul>
   </div>
@@ -247,8 +489,18 @@ page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
     <ul class="plain">
       <li>Maxar Spatial Challenge, Second Prize (2020)</li>
       <li>International Research Scholarship &amp; President’s Scholarship, UTS (2017–2021)</li>
+      <li>Outstanding Postgraduate Award, IRSDE, Chinese Academy of Sciences (2017)</li>
       <li>National Scholarship for Graduate Students, Ministry of Education, China (2016)</li>
     </ul>
   </div>
 </div>
-"""))
+"""), "CV of Yuxia Liu: appointments at Cornell University and South Dakota State University, Ph.D. from the University of Technology Sydney.")
+
+# ======================================================================= sitemap
+pages = [h for h, _ in NAV]
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p}</loc></url>\n" for p in pages)
+    + "</urlset>\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+print("wrote sitemap.xml, robots.txt")

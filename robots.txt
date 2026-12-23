@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yuxialiu-rs.github.io/sitemap.xml
