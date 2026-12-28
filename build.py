@@ -198,30 +198,30 @@ PROJECTS = [
     dict(slug="pollencast", tags="first pollen ongoing",
          title="Mapping the pollen behind cedar fever",
          sub="Every winter, Ashe juniper releases clouds of pollen across central Texas. For the NASA-funded PollenCAST project, we count juniper pollen cones from drones and calibrate WorldView, PlanetScope and Sentinel-2 imagery to them. The result is a landscape-scale estimate of pollen production that can feed an operational pollen alert system.",
-         status="Ongoing · NASA PollenCAST · Oral talk at AGU26, Dec 2026",
+         status="Ongoing \u00b7 NASA PollenCAST (PI: Katz, D.S.W.) \u00b7 Oral talk at AGU26, Dec 2026",
          authors="Liu, Y., Katz, D.S.W., Zonnevylle, H., Foroutan, H., Crimmins, T., Zhu, K., Jarvis, A.",
          links=[]),
     dict(slug="forecast_accuracy", tags="featured first pollen",
          title="How good is your pollen app?",
-         sub="We compared four commercial pollen forecasts against measurements from 25 National Allergy Bureau stations from 2022 to 2025. Correlations ranged from only 0.3 to 0.5, which makes the case for open, process-based forecasts.",
-         status="Poster at AGU26, Dec 2026",
-         authors="Liu, Y., Zonnevylle, H., Katz, D.",
-         links=[]),
+         sub="We compared four widely used commercial pollen forecasts (Pollen.com, AccuWeather, Google and WeatherTrends360) with measurements from 25 National Allergy Bureau stations from 2022 to 2025. Agreement was modest (Spearman \u03c1 = 0.32\u20130.52) and depended strongly on platform, pollen type and region. Clinical implication: current commercial forecasts should be used only as a rough guide for clinical decision-making, which motivates open and improved pollen forecasting systems.",
+         status="Preprint, Zenodo, 2026 \u00b7 Poster at AGU26, Dec 2026",
+         authors="Liu, Y., Zonnevylle, H., Huang, S., Zhu, K., Foroutan, H., Zhang, X., Crimmins, T., Bielory, L., Levetin, E., Rorie, A.C., Voelker, D., Robinson, G.S., Gabrish, P., Katz, D.S.W.",
+         links=[("Preprint", "https://zenodo.org/records/23371939")]),
     dict(slug="dryland_lsp", tags="featured first phen dry",
-         title="Sharper phenology for sparse drylands",
-         sub="Fusing Harmonized Landsat and Sentinel-2 with PhenoCam time series gives more reliable 30 m land surface phenology across western U.S. drylands.",
+         title="A 30 m phenology map for western U.S. drylands",
+         sub="By fusing Harmonized Landsat\u2013Sentinel-2 with a reference library of PhenoCam time series from 154 sites, we produced the first gap-free 30 m land surface phenology product (2019\u20132023) across the full western U.S. drylands, agreeing with independent PhenoCam observations within 12 days (R\u00b2 = 0.9). The product opens landscape-scale studies of how dryland vegetation responds to climate variability, supports rangeland management, and lays the groundwork for continental and global phenology products.",
          status="Remote Sensing of Environment, 2026",
          authors="Liu, Y., Zhang, X., Shen, Y., Ye, Y., An, S.",
          links=[("Paper", "https://doi.org/10.1016/j.rse.2026.115588"), ("Data & code", "https://doi.org/10.62812/ceex1495")]),
     dict(slug="multiscale_lsp", tags="first phen dry",
-         title="When satellites disagree about spring",
-         sub="Heterogeneous rangelands make phenology from PlanetScope (3 m), HLS (30 m) and VIIRS (500 m) hard to compare. We show why, and what that means for scaling.",
+         title="Scaling effects in multi-scale dryland phenology",
+         sub="How do phenology retrievals from 3 m PlanetScope, 30 m HLS and 450 m VIIRS relate in heterogeneous rangelands? Across greenup, maturity, senescence and dormancy, sub-pixel heterogeneity is larger in coarser pixels, in the senescence phase and in drought years. A coarse pixel registers an event only after a varying share of its fine pixels has, so the three scales differ by 9\u201331 days on average.",
          status="Agricultural and Forest Meteorology, 2025",
          authors="Liu, Y., Zhang, X., Tran, K.H., Ye, Y., Shen, Y., An, S.",
          links=[("Paper", "https://doi.org/10.1016/j.agrformet.2025.110497")]),
     dict(slug="planetscope_species", tags="first phen dry",
-         title="Phenology, one plant type at a time",
-         sub="Daily 3 m PlanetScope imagery, checked against infrared-enabled PhenoCams, tracks the seasons of grasses, shrubs and trees separately in semi-arid ecosystems.",
+         title="Can PlanetScope see species-specific phenology?",
+         sub="Using infrared-enabled PhenoCams at 15 semi-arid sites as ground truth, we tested whether 3 m PlanetScope can detect plant-specific phenology, and proposed a two-step filtering approach that reconstructs high-quality time series from noisy PlanetScope observations. PlanetScope captured greenup and maturity well (R\u00b2 = 0.81\u20130.84) but detected senescence and dormancy later, and EVI2 was the most consistent index across sensors.",
          status="ISPRS Journal of Photogrammetry and Remote Sensing, 2024",
          authors="Liu, Y., Zhang, X., Shen, Y., Ye, Y., Gao, S., Tran, H.K.",
          links=[("Paper", "https://doi.org/10.1016/j.isprsjprs.2024.03.017")]),
@@ -259,9 +259,18 @@ def proj_links(p):
     return "".join(f'<a class="mini" href="{u}" target="_blank" rel="noopener">{l} ↗</a>' for l, u in p["links"])
 
 
+def thumb_html(p):
+    img = (f'<img src="assets/research/{p['slug']}.jpg?v={_v('assets/research/' + p['slug'] + '.jpg')}" '
+           f'alt="" loading="lazy" width="800" height="500">')
+    full = f"assets/research/{p['slug']}_full.jpg"
+    if (ROOT / full).exists():  # click to open the full-size figure
+        img = f'<a href="{full}?v={_v(full)}" target="_blank" rel="noopener" title="Open full-size figure">{img}</a>'
+    return f'<div class="thumb">{img}</div>'
+
+
 def proj_card(p):
     return f"""<article class="proj reveal" data-tags="{p['tags']}">
-  <div class="thumb"><img src="assets/research/{p['slug']}.jpg" alt="" loading="lazy" width="800" height="500"></div>
+  {thumb_html(p)}
   <div class="body">
     {tag_html(p['tags'])}
     <h3>{p['title']}</h3>
@@ -274,7 +283,7 @@ def proj_card(p):
 
 
 GRID = PROJECTS
-chip_keys = ["all", "first", "pollen", "phen", "dry", "ongoing"]
+chip_keys = ["all", "pollen", "phen", "dry", "ongoing"]
 chips = "".join(
     f'<button class="chip" data-f="{k}" aria-pressed="{str(k == "all").lower()}">'
     f'{"All" if k == "all" else TAG_LABEL[k]}<span class="n">'
@@ -297,8 +306,8 @@ page("research.html", "Research · Yuxia Liu", banner(
 <h3 class="reveal grp">Co-Investigator</h3>
 <div class="grants reveal">
   <div class="grant"><b>Detection of species-specific plant phenology from PlanetScope time series for rangeland management of the western United States</b>
-    <div class="who">NASA · PI: Dr. Xiaoyang Zhang · South Dakota State University</div>
-    <div class="role">Role: Co-Investigator. Led the detection and PhenoCam-based evaluation of plant-specific phenology from 3 m PlanetScope time series in semi-arid rangelands.</div></div>
+    <div class="who">NASA · PI: Dr. Xiaoyang Zhang · South Dakota State University · 2023 – 2025</div>
+    <div class="role">Role: Co-Investigator. Compared and upscaled phenology from PlanetScope, HLS and VIIRS, and fused HLS with PhenoCam time series to improve 30 m dryland phenology.</div></div>
 </div>
 <h3 class="reveal grp">Participating projects</h3>
 <div class="grants reveal">
@@ -306,8 +315,8 @@ page("research.html", "Research · Yuxia Liu", banner(
     <div class="who">NASA · PI: Dr. Daniel Katz · Cornell University · 2026 – present</div>
     <div class="role">Role: Project postdoc. Leading the remote sensing of Ashe juniper pollen production: mapping pollen cone density from drones and scaling it to WorldView, PlanetScope and Sentinel-2 imagery, and evaluating pollen forecasts.</div></div>
   <div class="grant"><b>Investigation of PlanetScope time series observations for detecting land surface phenology in the semiarid western United States</b>
-    <div class="who">NASA · PI: Dr. Xiaoyang Zhang · South Dakota State University · 2022 – 2026</div>
-    <div class="role">Role: Postdoctoral researcher. Compared and upscaled phenology from PlanetScope, HLS and VIIRS, and fused HLS with PhenoCam time series to improve 30 m dryland phenology.</div></div>
+    <div class="who">NASA · PI: Dr. Xiaoyang Zhang · South Dakota State University · 2022 – 2024</div>
+    <div class="role">Role: Postdoctoral researcher. Led the detection and PhenoCam-based evaluation of plant-specific phenology from 3 m PlanetScope time series in semi-arid rangelands.</div></div>
   <div class="grant"><b>AusPollen Partnership: standardised pollen monitoring and forecasting for Australia</b>
     <div class="who">NHMRC Partnership Project · Lead CI: Prof. Janet Davies (QUT) · CI: Prof. Alfredo Huete (UTS) · 2016 – 2020</div>
     <div class="role">Role: Ph.D. researcher. Monitored grass phenology with PhenoCams at pollen monitoring sites and mapped urban grass pollen sources with Sentinel-2.</div></div>
@@ -332,6 +341,12 @@ PUBS = [
     (2026, "Towards operational tracking of weekly crop progress using VIIRS land surface phenology product across the continental United States",
      "Malik, N.A., Zhang, X., Shen, Y., Yang, Z., Ye, Y., Liu, Y.", "ISPRS Journal of Photogrammetry and Remote Sensing", "234, 337–354",
      "https://doi.org/10.1016/j.isprsjprs.2026.02.032", "article"),
+    (2026, "Improvement of the consistency among long-term global land surface phenology products derived from AVHRR, MODIS, and VIIRS observations",
+     "Ye, Y., Zhang, X., Shen, Y., Tran, K.H., Gao, S., Liu, Y., An, S.", "ISPRS Journal of Photogrammetry and Remote Sensing", "232, 369–388",
+     "https://doi.org/10.1016/j.isprsjprs.2025.12.010", "article"),
+    (2026, "Accuracy of commercial pollen forecasts in the United States",
+     "Liu, Y., Zonnevylle, H., Huang, S., Zhu, K., Foroutan, H., Zhang, X., Crimmins, T., Bielory, L., Levetin, E., Rorie, A.C., Voelker, D., Robinson, G.S., Gabrish, P., Katz, D.S.W.", "Preprint, Zenodo", "",
+     "https://zenodo.org/records/23371939", "preprint"),
     (2026, "Long-term trends in global natural vegetation greenness rate and its climatic drivers in a warming world",
      "An, S., Zhang, X., Ye, Y., Tran, K., Liu, Y.", "Journal of Geophysical Research: Biogeosciences", "",
      "https://doi.org/10.1029/2025JG009089", "article"),
@@ -443,7 +458,7 @@ PLATFORMS = [
     ("Satellites", "Harmonized Landsat–Sentinel-2 (HLS) · Sentinel-2 · PlanetScope · WorldView · VIIRS · MODIS"),
     ("Near-surface & airborne", "PhenoCam networks · UAV multispectral and RGB imagery"),
     ("Ground truth", "Airborne pollen counts · field phenology observations · forest inventory"),
-    ("Methods", "Land surface phenology retrieval · multi-sensor data fusion · cross-scale validation · forecast evaluation"),
+    ("Methods", "Land surface phenology retrieval · PhenoCam–satellite data fusion · cross-sensor calibration and harmonization of commercial (PlanetScope, WorldView) and public (Landsat, Sentinel-2, VIIRS) satellite time series · cross-scale validation"),
     ("Machine learning & AI", "Supervised classification of drone and satellite imagery (e.g., random forests) · individual-tree segmentation · ML-based gap filling and fusion of satellite time series"),
     ("Computing", "Strong Linux and high-performance computing (HPC) background · large-scale processing of multi-sensor satellite time series · Python · R"),
 ]
