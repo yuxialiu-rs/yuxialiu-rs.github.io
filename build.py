@@ -39,7 +39,6 @@ def nav(current):
         f'<a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == current else ""}>{label}</a>'
         for h, label in NAV
     )
-    items += f'<a href="{LINKEDIN}"{ext(LINKEDIN)}>LinkedIn ↗</a>'
     return f"""<header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html">Yuxia Liu</a>
