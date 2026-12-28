@@ -458,7 +458,7 @@ PLATFORMS = [
     ("Satellites", "Harmonized Landsat–Sentinel-2 (HLS) · Sentinel-2 · PlanetScope · WorldView · VIIRS · MODIS"),
     ("Near-surface & airborne", "PhenoCam networks · UAV multispectral and RGB imagery"),
     ("Ground truth", "Airborne pollen counts · field phenology observations · forest inventory"),
-    ("Methods", "Land surface phenology retrieval · PhenoCam–satellite data fusion · cross-sensor calibration and harmonization of commercial (PlanetScope, WorldView) and public (Landsat, Sentinel-2, VIIRS) satellite time series · cross-scale validation"),
+    ("Methods", "Land surface phenology retrieval · PhenoCam–satellite data fusion · cross-sensor calibration and harmonization of commercial and public satellite time series · cross-scale validation"),
     ("Machine learning & AI", "Supervised classification of drone and satellite imagery (e.g., random forests) · individual-tree segmentation · ML-based gap filling and fusion of satellite time series"),
     ("Computing", "Strong Linux and high-performance computing (HPC) background · large-scale processing of multi-sensor satellite time series · Python · R"),
 ]
