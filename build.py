@@ -14,7 +14,7 @@ EMAIL = "yl4369@cornell.edu"
 SCHOLAR = "https://scholar.google.com/citations?user=F8yXSr0AAAAJ"
 LINKEDIN = "https://www.linkedin.com/in/yuxia-liu-20598b195/"
 GITHUB = "https://github.com/yuxialiu-rs"
-OPEN_TO = "Open to research positions in academia, government and industry."
+OPEN_TO = "Open to research positions in academia, government, NGOs and industry."
 CV_PDF = "assets/YuxiaLiu_CV.pdf"  # public copy: phone and home address removed
 CV_UPDATED = "December 2026"
 ME = "Liu, Y."
@@ -24,7 +24,6 @@ NAV = [
     ("research.html", "Research"),
     ("publications.html", "Publications"),
     ("data.html", "Data & Tools"),
-    ("news.html", "News"),
     ("cv.html", "CV"),
 ]
 
@@ -56,6 +55,7 @@ FOOTER = f"""<footer class="site">
   <div class="wrap">
     <div>
       <div class="name">Yuxia Liu</div>
+      <div class="role">Postdoctoral Associate · Cornell University</div>
       <div>School of Integrative Plant Science · Cornell University · Ithaca, NY</div>
       <div><a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="opento">{OPEN_TO}</div>
@@ -166,13 +166,14 @@ page("index.html", "Yuxia Liu · Remote Sensing, Ecosystem Services & One Health
     <div>
       <div class="eyebrow">Remote Sensing · Ecosystem Services · One Health</div>
       <h1>Yuxia Liu</h1>
-      <p class="lead">I am a Postdoctoral Associate at Cornell University, where I use satellites, near-surface cameras, and machine learning to track when plants green up, flower, and release pollen, from individual species in dryland rangelands to allergenic pollen seasons in cities. My goal is to turn multi-scale Earth observations into forecasts that help people and ecosystems.</p>
+      <p class="lead">I am a Postdoctoral Associate at Cornell University, where I use satellite-based and near-surface remote sensing to track when plants green up, flower, and release pollen, from individual species in dryland rangelands to allergenic pollen seasons in cities. My goal is to turn multi-scale Earth observations into phenology products, pollen forecasts and insights that support ecosystem management and public health.</p>
       <div class="links">
-        <a class="btn primary" href="research.html">Research</a>
+        <a class="btn" href="research.html">Research</a>
         <a class="btn" href="publications.html">Publications</a>
-        <a class="btn" href="news.html">News</a>
         <a class="btn" href="cv.html">CV</a>
         <a class="btn" href="{LINKEDIN}"{ext(LINKEDIN)}>LinkedIn</a>
+        <a class="btn" href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
       </div>
       {CREDIT}
     </div>
@@ -189,7 +190,7 @@ TAG_LABEL = {"featured": "Featured", "first": "First-author", "pollen": "Pollen 
 TAG_CLASS = {"pollen": "t-pollen", "phen": "t-phen", "dry": "t-dry", "ongoing": "t-ongoing"}
 
 PROJECTS = [
-    dict(slug="pollencast", tags="featured first pollen ongoing",
+    dict(slug="pollencast", tags="first pollen ongoing",
          title="Mapping the pollen behind cedar fever",
          sub="Every winter, Ashe juniper releases clouds of pollen across central Texas. For the NASA-funded PollenCAST project, we count juniper pollen cones from drones and calibrate WorldView, PlanetScope and Sentinel-2 imagery to them. The result is a landscape-scale estimate of pollen production that can feed an operational pollen alert system.",
          status="Ongoing · NASA PollenCAST · Oral talk at AGU26, Dec 2026",
@@ -227,7 +228,7 @@ PROJECTS = [
          links=[("Preprint", "https://doi.org/10.21203/rs.3.rs-3894828/v1")]),
     dict(slug="heat", tags="phen dry ongoing",
          title="Drylands under compound drought and heat",
-         sub="Droughts and heatwaves increasingly arrive together. I am building 30 m phenology records from harmonized Landsat–Sentinel-2 and PhenoCams to ask when dryland plants green up, brown down and recover after these compound extremes, and which rangelands lose forage first.",
+         sub="Droughts and heatwaves increasingly arrive together. I am building 30 m phenology records from harmonized Landsat–Sentinel-2 and PhenoCams to ask when dryland plants green up, brown down and recover after these compound extremes, and which dryland ecosystems are most sensitive.",
          status="Ongoing · new direction",
          authors="Liu, Y.",
          links=[]),
@@ -267,8 +268,7 @@ def proj_card(p):
 </article>"""
 
 
-lead = PROJECTS[0]
-GRID = PROJECTS[1:]
+GRID = PROJECTS
 chip_keys = ["all", "first", "pollen", "phen", "dry", "ongoing"]
 chips = "".join(
     f'<button class="chip" data-f="{k}" aria-pressed="{str(k == "all").lower()}">'
@@ -279,23 +279,33 @@ chips = "".join(
 page("research.html", "Research · Yuxia Liu", banner(
     "Research",
     "When plants green up, flower and release pollen, and what climate change is doing to that timing.") + section(f"""
-<p class="lede reveal">My research follows the timing of plant life, from single shrubs to whole continents. I combine PhenoCams, drones and satellites with machine learning to answer questions that matter beyond ecology: how much forage a rangeland will produce, how drylands respond to drought and heat, and when the next pollen season will hit people with allergies.</p>
+<p class="lede reveal">My research focuses on detecting plant phenology: the timing of green-up, flowering, senescence and pollen release. I combine PhenoCams, drones and satellites, from 0.5 m WorldView and 3 m PlanetScope to 30 m HLS and 500 m VIIRS, and develop methods that make phenology retrievals more accurate and comparable across scales, especially in sparse, heterogeneous drylands and for allergenic pollen sources. Building on these phenology products, my next step is to ask what plant timing tells us about ecosystems and people: how drylands respond to compound drought and heat, how invasive plants spread, and when pollen seasons begin and how intense they will be.</p>
 
-<article class="feature proj reveal">
-  <div class="thumb"><img src="assets/research/{lead['slug']}_feature.jpg" alt="Drone, WorldView and Sentinel-2 views of the same juniper woodland" loading="lazy"></div>
-  <div class="body">
-    <div class="kicker">Current project · NASA PollenCAST</div>
-    <h3>{lead['title']}</h3>
-    <p class="subt">{lead['sub']}</p>
-    <div class="status">{lead['status']}</div>
-    <div class="authors">{bold_me(lead['authors'])}</div>
-  </div>
-</article>
 
 <h2 class="reveal" style="margin-bottom:16px">Projects</h2>
 <div class="chips" data-target="#projects" role="group" aria-label="Filter projects">{chips}</div>
 <div id="projects" class="proj-grid">
 {chr(10).join(proj_card(p) for p in GRID)}
+</div>
+
+<h2 class="reveal" style="margin-top:64px">Funded projects</h2>
+<h3 class="reveal grp">Co-Investigator</h3>
+<div class="grants reveal">
+  <div class="grant"><b>Detection of species-specific plant phenology from PlanetScope time series for rangeland management of the western United States</b>
+    <div class="who">NASA · PI: Dr. Xiaoyang Zhang · South Dakota State University</div>
+    <div class="role">Role: Co-Investigator. Led the detection and PhenoCam-based evaluation of plant-specific phenology from 3 m PlanetScope time series in semi-arid rangelands.</div></div>
+</div>
+<h3 class="reveal grp">Participating projects</h3>
+<div class="grants reveal">
+  <div class="grant"><b>Pollen: Cupressaceae Alert System for Texas (PollenCAST)</b>
+    <div class="who">NASA · PI: Dr. Daniel Katz · Cornell University · 2026 – present</div>
+    <div class="role">Role: Project postdoc. Leading the remote sensing of Ashe juniper pollen production: mapping pollen cone density from drones and scaling it to WorldView, PlanetScope and Sentinel-2 imagery, and evaluating pollen forecasts.</div></div>
+  <div class="grant"><b>Investigation of PlanetScope time series observations for detecting land surface phenology in the semiarid western United States</b>
+    <div class="who">NASA · PI: Dr. Xiaoyang Zhang · South Dakota State University · 2022 – 2026</div>
+    <div class="role">Role: Postdoctoral researcher. Compared and upscaled phenology from PlanetScope, HLS and VIIRS, and fused HLS with PhenoCam time series to improve 30 m dryland phenology.</div></div>
+  <div class="grant"><b>AusPollen Partnership: standardised pollen monitoring and forecasting for Australia</b>
+    <div class="who">NHMRC Partnership Project · Lead CI: Prof. Janet Davies (QUT) · CI: Prof. Alfredo Huete (UTS) · 2016 – 2020</div>
+    <div class="role">Role: Ph.D. researcher. Monitored grass phenology with PhenoCams at pollen monitoring sites and mapped urban grass pollen sources with Sentinel-2.</div></div>
 </div>
 """), "Research by Yuxia Liu: pollen forecasting, dryland land surface phenology, and multi-scale remote sensing with PhenoCams, drones and satellites.")
 
@@ -414,12 +424,6 @@ pchips = (f'<button class="chip" data-f="all" aria-pressed="true">All<span class
 
 page("publications.html", "Publications · Yuxia Liu", banner(
     "Publications", "Peer-reviewed work on phenology, pollen and Earth observation. My name is in bold.") + section(f"""
-<div class="stats reveal">
-  <div class="stat"><b>{n_articles}</b><span>peer-reviewed journal articles</span></div>
-  <div class="stat"><b>{n_first}</b><span>as first author</span></div>
-  <div class="stat"><b>{n_rse}</b><span>in <i>Remote Sensing of Environment</i></span></div>
-  <div class="stat"><b>{len(journals)}</b><span>journals, incl. <i>Global Change Biology</i> and <i>Scientific Data</i></span></div>
-</div>
 <p style="margin:-10px 0 24px"><a class="btn" href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar profile ↗</a></p>
 <div class="chips" data-target="#publist" role="group" aria-label="Filter publications">{pchips}</div>
 <div id="publist">
@@ -434,7 +438,9 @@ PLATFORMS = [
     ("Satellites", "Harmonized Landsat–Sentinel-2 (HLS) · Sentinel-2 · PlanetScope · WorldView · VIIRS · MODIS"),
     ("Near-surface & airborne", "PhenoCam networks · UAV multispectral and RGB imagery"),
     ("Ground truth", "Airborne pollen counts · field phenology observations · forest inventory"),
-    ("Methods", "Land surface phenology retrieval · multi-sensor data fusion · machine learning · forecast evaluation"),
+    ("Methods", "Land surface phenology retrieval · multi-sensor data fusion · cross-scale validation · forecast evaluation"),
+    ("Machine learning & AI", "Supervised classification of drone and satellite imagery (e.g., random forests) · individual-tree segmentation · ML-based gap filling and fusion of satellite time series"),
+    ("Computing", "Strong Linux and high-performance computing (HPC) background · large-scale processing of multi-sensor satellite time series · Python · R"),
 ]
 plat_html = "\n".join(f'<div class="plat reveal"><h3>{h}</h3><p>{t}</p></div>' for h, t in PLATFORMS)
 page("data.html", "Data & Tools · Yuxia Liu", banner(
@@ -453,23 +459,6 @@ page("data.html", "Data & Tools · Yuxia Liu", banner(
 </div>
 """), "Open datasets, code and Earth observation tools from Yuxia Liu: land surface phenology, PhenoCam, HLS, PlanetScope and pollen data.")
 
-# ======================================================================= News
-NEWS = [
-    ("Dec 2026", True, "Presented two studies at <b>AGU26</b> in San Francisco: an oral talk on mapping juniper pollen cone density from drones to satellites (PollenCAST), and a poster on how accurate commercial pollen forecasts really are."),
-    ("Nov 2026", True, 'New first-author paper in <i>Remote Sensing of Environment</i>: fusing HLS with PhenoCam time series for sharper dryland phenology. <a href="https://doi.org/10.1016/j.rse.2026.115588" target="_blank" rel="noopener">Read it ↗</a>'),
-    ("2026", False, 'Co-authored papers out in <a href="https://doi.org/10.1029/2026EF008814" target="_blank" rel="noopener"><i>Earth\'s Future</i></a> (greenness sensitivity along aridity gradients) and <a href="https://doi.org/10.1038/s43247-026-03989-9" target="_blank" rel="noopener"><i>Communications Earth &amp; Environment</i></a> (irrigation and dryland productivity).'),
-    ("Apr 2026", False, 'Released the code and data behind our HLS–PhenoCam dryland phenology product. <a href="https://doi.org/10.62812/ceex1495" target="_blank" rel="noopener">Get the data ↗</a>'),
-    ("Jan 2026", True, "Joined <b>Cornell University</b> as a Postdoctoral Associate with Dr. Daniel Katz, working on the NASA-funded PollenCAST project."),
-    ("Dec 2025", False, "Convened AGU25 session B058, <i>Land Surface Phenology: Advances in Time Series Analysis and Phenological Detection, Modelling, and Prediction</i>, in New Orleans, and presented two talks."),
-    ("2025", False, "Guest editor of the <i>Remote Sensing</i> special issue “Advances in Detecting and Understanding Land Surface Phenology”."),
-    ("May 2025", False, 'New first-author paper in <i>Agricultural and Forest Meteorology</i> on why PlanetScope, HLS and VIIRS phenology disagree in heterogeneous rangelands. <a href="https://doi.org/10.1016/j.agrformet.2025.110497" target="_blank" rel="noopener">Read it ↗</a>'),
-]
-news_items = "\n".join(
-    f'<div class="item reveal{" hl" if hl else ""}"><div class="d">{d}</div><div class="t">{t}</div></div>' for d, hl, t in NEWS)
-page("news.html", "News · Yuxia Liu", banner("News", "Talks, papers and milestones.")
-     + section(f'<div class="news">\n{news_items}\n</div>'),
-     "News from Yuxia Liu: talks, new papers and milestones in phenology and pollen research.")
-
 # ======================================================================= CV
 page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
 <div class="cvcta reveal">
@@ -486,12 +475,6 @@ page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
   <div class="tl"><div class="yr">2010 – 2014</div><div><div class="what">B.S., Geographic Information Systems</div><div class="where">Xi’an University of Science and Technology, China</div></div></div>
 </div>
 
-<h2 class="reveal" style="margin-top:52px">Research projects</h2>
-<div class="grants reveal">
-  <div class="grant"><b>Pollen: Cupressaceae Alert System for Texas (PollenCAST)</b><div class="who">NASA · Cornell University · 2026 – present</div></div>
-  <div class="grant"><b>Detection of species-specific plant phenology from PlanetScope time series for rangeland management of the western United States</b><div class="who">NASA · Co-Investigator · South Dakota State University</div></div>
-  <div class="grant"><b>Investigation of PlanetScope time series observations for detecting land surface phenology in the semiarid western United States</b><div class="who">NASA · South Dakota State University</div></div>
-</div>
 
 <div class="two reveal" style="margin-top:52px">
   <div>
