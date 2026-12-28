@@ -12,7 +12,9 @@ ROOT = Path(__file__).parent
 SITE = "https://yuxialiu-rs.github.io"
 EMAIL = "yl4369@cornell.edu"
 SCHOLAR = "https://scholar.google.com/citations?user=F8yXSr0AAAAJ"
-LINKEDIN = "#"  # TODO: paste LinkedIn profile URL
+LINKEDIN = "https://www.linkedin.com/in/yuxia-liu-20598b195/"
+GITHUB = "https://github.com/yuxialiu-rs"
+OPEN_TO = "Open to research positions in academia, government and industry."
 CV_PDF = "assets/YuxiaLiu_CV.pdf"  # public copy: phone and home address removed
 CV_UPDATED = "December 2026"
 ME = "Liu, Y."
@@ -21,6 +23,7 @@ NAV = [
     ("index.html", "Overview"),
     ("research.html", "Research"),
     ("publications.html", "Publications"),
+    ("data.html", "Data & Tools"),
     ("news.html", "News"),
     ("cv.html", "CV"),
 ]
@@ -55,11 +58,13 @@ FOOTER = f"""<footer class="site">
       <div class="name">Yuxia Liu</div>
       <div>School of Integrative Plant Science · Cornell University · Ithaca, NY</div>
       <div><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+      <div class="opento">{OPEN_TO}</div>
     </div>
     <div class="social">
       <a href="mailto:{EMAIL}">Email</a>
       <a href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar</a>
       <a href="{LINKEDIN}"{ext(LINKEDIN)}>LinkedIn</a>
+      <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
       <a href="{CV_PDF}">CV (PDF)</a>
     </div>
     <div class="fine">© 2026 Yuxia Liu · Background painting: <i>Panoramic Landscape near the River Moselle</i>, National Gallery of Art, Washington.</div>
@@ -90,7 +95,7 @@ PERSON_LD = json.dumps({
     "affiliation": {"@type": "CollegeOrUniversity", "name": "Cornell University"},
     "alumniOf": ["University of Technology Sydney", "Chinese Academy of Sciences"],
     "knowsAbout": ["Remote sensing", "Land surface phenology", "Pollen forecasting", "Ecosystem services", "One Health"],
-    "sameAs": [u for u in [SCHOLAR, LINKEDIN] if u.startswith("http")],
+    "sameAs": [u for u in [SCHOLAR, LINKEDIN, GITHUB] if u.startswith("http")],
 })
 
 
@@ -161,7 +166,7 @@ page("index.html", "Yuxia Liu · Remote Sensing, Ecosystem Services & One Health
     <div>
       <div class="eyebrow">Remote Sensing · Ecosystem Services · One Health</div>
       <h1>Yuxia Liu</h1>
-      <p class="lead">I use satellites, near-surface cameras, and machine learning to track when plants green up, flower, and release pollen, from individual species in dryland rangelands to allergenic pollen seasons in cities. My goal is to turn multi-scale Earth observations into forecasts that help people and ecosystems.</p>
+      <p class="lead">I am a Postdoctoral Associate at Cornell University, where I use satellites, near-surface cameras, and machine learning to track when plants green up, flower, and release pollen, from individual species in dryland rangelands to allergenic pollen seasons in cities. My goal is to turn multi-scale Earth observations into forecasts that help people and ecosystems.</p>
       <div class="links">
         <a class="btn primary" href="research.html">Research</a>
         <a class="btn" href="publications.html">Publications</a>
@@ -222,14 +227,14 @@ PROJECTS = [
          links=[("Preprint", "https://doi.org/10.21203/rs.3.rs-3894828/v1")]),
     dict(slug="heat", tags="phen dry ongoing",
          title="Drylands under compound drought and heat",
-         sub="How co-occurring drought and heat extremes shift the green-up and die-back of dryland vegetation.",
-         status="Ongoing",
+         sub="Droughts and heatwaves increasingly arrive together. I am building 30 m phenology records from harmonized Landsat–Sentinel-2 and PhenoCams to ask when dryland plants green up, brown down and recover after these compound extremes, and which rangelands lose forage first.",
+         status="Ongoing · new direction",
          authors="Liu, Y.",
          links=[]),
     dict(slug="invasive", tags="phen dry ongoing",
          title="Phenology as a fingerprint for invaders",
-         sub="Invasive plants often green up and dry out on their own schedule. We use that timing to detect and track them across drylands.",
-         status="Ongoing",
+         sub="Invasive annual grasses and encroaching woody plants such as juniper grow on their own calendar. I use that timing signal in dense satellite time series to map where they spread, and how invasion links to fire risk and pollen exposure.",
+         status="Ongoing · new direction",
          authors="Liu, Y.",
          links=[]),
 ]
@@ -424,6 +429,30 @@ page("publications.html", "Publications · Yuxia Liu", banner(
 <ul class="pubs">{data_items}</ul>
 """), "Publications by Yuxia Liu on land surface phenology, pollen forecasting and remote sensing, with DOI links.")
 
+# ======================================================================= Data & Tools
+PLATFORMS = [
+    ("Satellites", "Harmonized Landsat–Sentinel-2 (HLS) · Sentinel-2 · PlanetScope · WorldView · VIIRS · MODIS"),
+    ("Near-surface & airborne", "PhenoCam networks · UAV multispectral and RGB imagery"),
+    ("Ground truth", "Airborne pollen counts · field phenology observations · forest inventory"),
+    ("Methods", "Land surface phenology retrieval · multi-sensor data fusion · machine learning · forecast evaluation"),
+]
+plat_html = "\n".join(f'<div class="plat reveal"><h3>{h}</h3><p>{t}</p></div>' for h, t in PLATFORMS)
+page("data.html", "Data & Tools · Yuxia Liu", banner(
+    "Data & Tools", "Open datasets, code and the Earth observation toolkit behind my research.") + section(f"""
+<h2 class="reveal">Open data &amp; code</h2>
+<ul class="pubs reveal">
+{data_items}
+</ul>
+<div class="cvcta reveal" style="margin-top:28px">
+  <div><h2>Code on GitHub</h2><div>Analysis code and tools are shared on my GitHub as projects are published.</div></div>
+  <a class="btn" href="{GITHUB}" target="_blank" rel="noopener">github.com/yuxialiu-rs ↗</a>
+</div>
+<h2 class="reveal" style="margin-top:48px">What I work with</h2>
+<div class="plats">
+{plat_html}
+</div>
+"""), "Open datasets, code and Earth observation tools from Yuxia Liu: land surface phenology, PhenoCam, HLS, PlanetScope and pollen data.")
+
 # ======================================================================= News
 NEWS = [
     ("Dec 2026", True, "Presented two studies at <b>AGU26</b> in San Francisco: an oral talk on mapping juniper pollen cone density from drones to satellites (PollenCAST), and a poster on how accurate commercial pollen forecasts really are."),
@@ -444,7 +473,7 @@ page("news.html", "News · Yuxia Liu", banner("News", "Talks, papers and milesto
 # ======================================================================= CV
 page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
 <div class="cvcta reveal">
-  <div><h2>Full CV</h2><div>Appointments, publications, talks, service and awards. Updated {CV_UPDATED}.</div></div>
+  <div><h2>Full CV</h2><div>Appointments, publications, talks, service and awards. Updated {CV_UPDATED}.</div><div class="opento">{OPEN_TO}</div></div>
   <a class="btn" href="{CV_PDF}" target="_blank" rel="noopener">Download CV (PDF)</a>
 </div>
 
