@@ -326,6 +326,9 @@ page("research.html", "Research · Yuxia Liu", banner(
 # ======================================================================= Publications
 # (year, title, authors, venue, details, doi or url, kind)  kind: article | preprint | report
 PUBS = [
+    (2027, "Accuracy of commercial pollen forecasts in the United States",
+     "Liu, Y., Zonnevylle, H., Huang, S., Zhu, K., Foroutan, H., Zhang, X., Crimmins, T., Bielory, L., Levetin, E., Rorie, A.C., Voelker, D., Robinson, G.S., Gabrish, P., Katz, D.S.W.", "Preprint, Zenodo", "",
+     "https://zenodo.org/records/23371939", "preprint"),
     (2027, "Phenological variations in canopy greenness across Amazon evergreen forests observed from GOES-16 ABI",
      "Gao, S., Zhang, X., Ye, Y., Liu, Y., An, S., Shen, Y.", "Agricultural and Forest Meteorology", "393, 111645",
      "https://doi.org/10.1016/j.agrformet.2026.111645", "article"),
@@ -344,9 +347,6 @@ PUBS = [
     (2026, "Improvement of the consistency among long-term global land surface phenology products derived from AVHRR, MODIS, and VIIRS observations",
      "Ye, Y., Zhang, X., Shen, Y., Tran, K.H., Gao, S., Liu, Y., An, S.", "ISPRS Journal of Photogrammetry and Remote Sensing", "232, 369–388",
      "https://doi.org/10.1016/j.isprsjprs.2025.12.010", "article"),
-    (2026, "Accuracy of commercial pollen forecasts in the United States",
-     "Liu, Y., Zonnevylle, H., Huang, S., Zhu, K., Foroutan, H., Zhang, X., Crimmins, T., Bielory, L., Levetin, E., Rorie, A.C., Voelker, D., Robinson, G.S., Gabrish, P., Katz, D.S.W.", "Preprint, Zenodo", "",
-     "https://zenodo.org/records/23371939", "preprint"),
     (2026, "Long-term trends in global natural vegetation greenness rate and its climatic drivers in a warming world",
      "An, S., Zhang, X., Ye, Y., Tran, K., Liu, Y.", "Journal of Geophysical Research: Biogeosciences", "",
      "https://doi.org/10.1029/2025JG009089", "article"),
