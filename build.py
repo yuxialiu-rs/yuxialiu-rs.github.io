@@ -482,6 +482,16 @@ page("cv.html", "CV · Yuxia Liu", banner("CV") + section(f"""
 </div>
 
 
+<h2 class="reveal" style="margin-top:52px">Teaching</h2>
+<div class="grants reveal">
+  <div class="grant"><b>Detecting the seasons in drylands: multi-scale remote sensing of phenology</b>
+    <div class="who">Guest lecture · PLSCI 4290/5290 Remote Sensing and Modeling for Ecosystems (Prof. Ying Sun) · Cornell University · September 2026</div>
+    <div class="role">Graduate-level lecture on why land surface phenology is hard to retrieve in drylands, how sensor resolution changes the observed signal, scaling from 3 m to 500 m, and fusing PhenoCam with satellite data.</div></div>
+  <div class="grant"><b>From drones to satellites: quantifying juniper pollen production for PollenCAST</b>
+    <div class="who">Guest lecture · Course on plants and public health (Dr. Daniel Katz) · Cornell University · Fall 2026</div>
+    <div class="role">Walked students through a research project from question to data, methods and open challenges, using multi-scale remote sensing to estimate allergenic pollen production.</div></div>
+</div>
+
 <div class="two reveal" style="margin-top:52px">
   <div>
     <h3 style="margin-bottom:14px">Selected presentations</h3>
