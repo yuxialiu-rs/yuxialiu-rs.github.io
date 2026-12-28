@@ -18,6 +18,7 @@ LINKEDIN = "https://www.linkedin.com/in/yuxia-liu-20598b195/"
 GITHUB = "https://github.com/yuxialiu-rs"
 OPEN_TO = "Open to research positions in academia, government, NGOs and industry."
 CV_PDF = "assets/YuxiaLiu_CV.pdf"  # public copy: phone and home address removed
+CV_PDF += "?v=" + __import__("hashlib").sha256((Path(__file__).parent / "assets/YuxiaLiu_CV.pdf").read_bytes()).hexdigest()[:8]
 CV_UPDATED = "December 2026"
 ME = "Liu, Y."
 
