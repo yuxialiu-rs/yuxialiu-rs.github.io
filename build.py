@@ -9,6 +9,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+import hashlib as _h
+CSS_V = _h.sha256((ROOT / "assets/style.css").read_bytes()).hexdigest()[:8]
 SITE = "https://yuxialiu-rs.github.io"
 EMAIL = "yl4369@cornell.edu"
 SCHOLAR = "https://scholar.google.com/citations?user=F8yXSr0AAAAJ"
@@ -121,7 +123,7 @@ def page(filename, title, body, description):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={CSS_V}">
 <script type="application/ld+json">{PERSON_LD}</script>
 </head>
 <body>
@@ -160,6 +162,10 @@ def bold_me(authors):
 
 # ======================================================================= Overview
 concept = (ROOT / "partials_concept.svg.html").read_text(encoding="utf-8")
+import hashlib, re as _re
+def _v(rel):  # cache-busting: append a short content hash so browsers fetch new images
+    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]
+concept = _re.sub(r'href="(assets/[^"?]+\.webp)"', lambda m: f'href="{m.group(1)}?v={_v(m.group(1))}"', concept)
 page("index.html", "Yuxia Liu · Remote Sensing, Ecosystem Services & One Health", f"""
 <div class="hero">
   <div class="wrap">
